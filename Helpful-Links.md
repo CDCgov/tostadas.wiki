@@ -12,3 +12,5 @@
    :link: Bakta Documentation:  https://github.com/oschwengers/bakta
    
    :link: table2asn Documentation: https://github.com/svn2github/NCBI_toolkit/blob/master/src/app/table2asn/table2asn.cpp
+
+   :link: RepeatMasker Documentation: https://www.repeatmasker.org/
