@@ -6,38 +6,42 @@
 [![Nextflow](https://img.shields.io/badge/nextflow%20DSL2-%E2%89%A521.10.3-23aa62.svg?labelColor=000000)](https://www.nextflow.io/) [![run with conda](http://img.shields.io/badge/run%20with-conda-3EB049?labelColor=000000&logo=anaconda)](https://docs.conda.io/en/latest/) [![run with docker](https://img.shields.io/badge/run%20with-docker-0db7ed?labelColor=000000&logo=docker)](https://www.docker.com/) [![run with singularity](https://img.shields.io/badge/run%20with-singularity-1d355c.svg?labelColor=000000)](https://sylabs.io/docs/)
 
 ## Overview
-TOSTADAS is a tool designed to fulfill common sequence submission use cases. The tool runs three sub-processes: 
-
+ TOSTADAS is designed to fulfill common sequence submission use cases. The tool runs three sub-processes: 
 1. Metadata Validation – This workflow checks if metadata conforms to NCBI standards and matches the input .fasta file
-2. Gene Annotation – This workflow runs gene annotation on input fasta-formatted genomes using one of four sub-workflows: Repeatmasker, Liftoff, VADR or BAKTA
-3. Submission – This workflow generates the necessary files and information for submission to SRA. Optionally, you can submit fastq files and metadata without performing gene annotation.   
+2. Gene Annotation – This workflow runs gene annotation on input fasta-formatted genomes using one of four sub-workflows: Repeatmasker and, Liftoff, VADR or BAKTA
+3. Submission – This workflow generates the necessary files and information for submission to NCBI. Optionally, you can submit fastq files and metadata without performing gene annotation.   
 
-The pipeline execution allows users to choose which sub-workflows and portions of the pipeline to run using various run-time and workflow parameters. 
+TOSTADAS is flexible, allowing you to choose which portions of the pipeline to run and which to skip.  
 
-## Pipeline Summary
-### 1. Metadata Validation
-The validation workflow checks if metadata conforms to NCBI standards and matches the input fasta file. 
+ The current distribution has been tested with Pox virus sequences as well as some bacteria. Ongoing development aims to make the pipeline pathogen agnostic.
 
-Recently, we have added the ability to pass in the names of custom metadata fields, in order to carry out a variety of checks and modifications. You have the ability to specify check/modifcation properties for each custom field within a .JSON file and consists of the following:
-* Name of samples to apply checks/mods
-* Data type check and potential casting
-* Populated vs empty check
-* Replacement for empty values
-* New name for field 
 
-The script also splits a multi-sample xlsx file into a separate .tsv file for each individual.
 
-A comprehensive guide for custom metadata fields can be found here: [Custom Metadata Guide](https://github.com/CDCgov/tostadas/blob/8c2523a13d80d7829b88b20e6b08af336f5d9356/docs/custom_metadata_guide.md)
+### 1.1 Metadata Validation
+The validation workflow checks that user provided metadata conforms to NCBI standards and matches the input data file(s). To allow for easy multi-sample submission, TOSTADAS can split a multi-sample Excel (xlsx) file into separate tab delimited files (tsv) for each individual sample.
+TOSTADAS can accept custom metadata fields specific to a users' pathogen, sample type, or workflow. Additionally, TOSTADAS offers powerful validation tools for user- created fields, allowing users to specify which samples to apply rules to, replace empty values with user specified replacements, rename existing fields and other operations.
+These features can be enabled with the `validate_custom_fields` parameter. Custom fields can be specified using the `custom_fields_file` parameter.  
 
-### 2. Gene Annotation
+A full guide to using  custom metadata fields can be found here: [Custom Metadata Guide](https://github.com/CDCgov/tostadas/blob/8c2523a13d80d7829b88b20e6b08af336f5d9356/docs/custom_metadata_guide.md)
 
-Currently, consists of three annotation options:
-* (1) Liftoff 
-    * The liftoff workflow annotates input fasta-formatted genomes and produces accompanying gff and genbank tbl files. The input includes the reference genome fasta, reference gff, single-sample fasta files, and metadata in .xlsx format. The [Liftoff](https://github.com/agshumate/Liftoff) workflow was brought over and integrated from the Liftoff tool, responsible for accurately mapping annotations for assembled genomes. We recently integrated [RepeatMaster](https://www.repeatmasker.org/) into this workflow, and the updated workflow used RepeatMasker to annotate repeats, and Liftoff to annotate functional regions, then combines the GFF outputs. RepeatMasker was added to support variola in addition to MPOX. Be sure to specifiy the correct database in the params for this option.
-* (2) VADR
-    * The VADR workflow annotates input fasta-formatted genomes and generates gff / tbl files. The inputs into this workflow are your single-sample fasta files, metadata in .xlsx format, and reference information for the pathogen genome which is included within [this repository](https://github.com/CDCgov/tostadas/tree/master/vadr_files/mpxv-models). Find out more at the [VADR GitHub Repo](https://github.com/ncbi/vadr).
-* (3) Bakta
-    * The Bakta workflow annotates input fasta-formatted bacterial genomes & plasmids and generates gff / tbl files. The inputs into this workflow are single-sample fasta files, metadata in .xlsx format, and optionally a reference database used for annotation (found [here](https://zenodo.org/records/7669534)). Bakta is an existing bacterial annotation tool that was integrated into the pipeline. You can find more information about this tool at the following link: [Bakta Git Repo](https://github.com/CDCgov/tostadas/tree/master#gene-annotation).
+### 1.2 Gene Annotation
 
-### 3. Submission 
-Submission workflow generates the necessary files for Genbank submission, generates a BioSample ID, then optionally uploads Fastq files via FTP to SRA. This workflow was adapted from [SeqSender](https://github.com/CDCgov/seqsender) public database submission pipeline.
+TOSTADAS offers three optional annotation options:
+1. RepeatMasker and Liftoff 
+    * The RepeatMasker and Liftoff workflow annotates input fasta-formatted sequences based upon a provided reference and annotation file.  This workflow was optimized for variola genome annotation and may require modification for other pathogens. This workflow runs [RepeatMaskter](https://www.repeatmasker.org/) to annotate repeat motifs, followed by [Liftoff](https://github.com/agshumate/Liftoff)  to annotate functional regions. These results are combined into a single feature file (gff). 
+The Liftoff annotation workflow requires a reference genome (fasta), reference feature gff, single-sample fasta files, and metadata in Excel .xlsx format.  Be sure to specifiy the correct database in the params for this option.
+
+    [RepeatMasker and Liftoff Example](Link) 
+
+2. VADR
+    * The VADR workflow annotates  fasta-formatted viral genomes using RefSeq annotation from a set of homologous reference models. This workflow requires single-samplesingle sample fasta files,, metadata in .xlsx format, and reference information for the pathogen genome. TOSTADAS comes packaged with support for [monkeypox (mpxv) annotation](https://github.com/CDCgov/tostadas/tree/master/vadr_files/mpxv-models). You can find information on other supported pathogens at  the [VADR GitHub Repository](https://github.com/ncbi/vadr).
+
+    [VADR Example](Link) 
+3. Bakta
+    * The Bakta workflow annotates fasta-formatted bacterial genomes & plasmids using the [Bakta](https://github.com/CDCgov/tostadas/tree/master#gene-annotation) software. This workflow requires single-sample fasta files, metadata in .xlsx format, and  optional reference database for annotation (found [here](https://zenodo.org/records/7669534)). 
+
+    [BAKTA Example](Link) 
+
+All annotation workflows produce a general feature format file (gff3) and NCBI feature table (tbl)  compatible with NCBI submission requirements.
+### 1.3 Submission 
+The TOSTADAS Submission workflow generates the necessary files for Genbank submission,  a BioSample ID, then optionally uploads Fastq files via FTP to SRA. This workflow was adapted from [SeqSender](https://github.com/CDCgov/seqsender) public database submission pipeline.
