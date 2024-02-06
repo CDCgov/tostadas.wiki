@@ -2,7 +2,6 @@
 > * [Overview](https://github.com/CDCgov/tostadas/wiki#overview)
 > * [Pipeline Summary](https://github.com/CDCgov/tostadas/wiki#pipeline-summary)
 * [Installation](https://github.com/CDCgov/tostadas/wiki/Installation)
-> * [Repository Setup](https://github.com/CDCgov/tostadas/wiki/Installation#repository-setup)
 > * [Environment Setup](https://github.com/CDCgov/tostadas/wiki/Installation#environment-setup)
 * [Quick Start](https://github.com/CDCgov/tostadas/wiki/Quick-Start)
 * [Helpful Links](https://github.com/CDCgov/tostadas/wiki/Helpful-Links) 
