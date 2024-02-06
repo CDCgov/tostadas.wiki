@@ -8,7 +8,7 @@ TOSTADAS is flexible, allowing you to choose which portions of the pipeline to r
 
  The current distribution has been tested with Pox virus sequences as well as some bacteria. Ongoing development aims to make the pipeline pathogen agnostic.
 
-
+## Pipeline Summary
 
 ### 1.1 Metadata Validation
 The validation workflow checks that user provided metadata conforms to NCBI standards and matches the input data file(s). To allow for easy multi-sample submission, TOSTADAS can split a multi-sample Excel (.xlsx) file into separate tab delimited files (.tsv) for each individual sample.
