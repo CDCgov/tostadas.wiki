@@ -28,6 +28,7 @@ If you want to run the pipeline using nextflow only (this will be most users), p
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **(4a) Create the conda environment and install the dependencies set in your environment.yml:**   
 
 ```bash
+cd tostadas
 mamba env create -n tostadas -f environment.yml   
 ```
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **(4b) Create an empty conda environment:**
