@@ -23,9 +23,8 @@ nextflow run main.nf -profile test,conda --virus
 nextflow run main.nf -profile test,conda --bacteria 
 ```
 
-The outputs of the pipeline will appear in the "nf_test_results" folder within the project directory.  You can update the output path in ```<FILE_NAME>```. 
+The outputs of the pipeline will appear in the ```test_output``` folder within the project directory. You can specify an output directory in the config file or by supplying a path to the ```--output_dir``` flag in your ```nextflow run``` command.
 
-Q. Which file can we update this in? 
 
 #### (4) Change the ```submission_config``` parameter within ```{taxon}_test_params.config``` to the location of your personal submission config file. Note that we provide a virus and bacterial test config depending on the use case.
 
