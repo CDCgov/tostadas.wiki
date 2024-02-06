@@ -1,4 +1,4 @@
-### 8.1 How to Run:
+
 
 **Running with a Custom Config File**
 
