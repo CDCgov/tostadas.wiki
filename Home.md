@@ -16,7 +16,7 @@ The validation workflow checks that user provided metadata conforms to NCBI stan
 TOSTADAS can accept custom metadata fields specific to a users' pathogen, sample type, or workflow. Additionally, TOSTADAS offers powerful validation tools for user- created fields, allowing users to specify which samples to apply rules to, replace empty values with user specified replacements, rename existing fields and other operations.
 These features can be enabled with the `validate_custom_fields` parameter. Custom fields can be specified using the `custom_fields_file` parameter.  
 
-A full guide to using custom metadata fields can be found here: [Custom Metadata Guide] (https://github.com/CDCgov/tostadas/blob/8c2523a13d80d7829b88b20e6b08af336f5d9356/docs/custom_metadata_guide.md)
+A full guide to using custom metadata fields can be found here: [Custom Metadata Guide(https://github.com/CDCgov/tostadas/blob/457242fb15973f69cb3578367317a8b5e7c619f7/docs/custom_metadata_guide.md)
 
 ### 1.2 Gene Annotation
 
