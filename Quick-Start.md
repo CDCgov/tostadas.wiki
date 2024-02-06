@@ -1,5 +1,3 @@
-## Verify Environment Setup 
-
 #### (1) Ensure Nextflow was installed successfully by running ```nextflow -v```
 
 Expected Output:
