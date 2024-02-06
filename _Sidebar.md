@@ -1,3 +1,5 @@
 * [Home](https://github.com/CDCgov/tostadas/wiki) 
 * [Installation](https://github.com/CDCgov/tostadas/wiki/Installation)
 * [Quick Start](https://github.com/CDCgov/tostadas/wiki/Quick-Start)
+* [Helpful Links](https://github.com/CDCgov/tostadas/wiki/Helpful-Links) 
+* [Get In Touch](https://github.com/CDCgov/tostadas/wiki/Get-in-Touch)
