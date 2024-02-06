@@ -18,9 +18,9 @@ This is the default directory set in ``` nextflow.config```  for the provided te
 
 ```bash
 # for virus reads
-nextflow run main.nf -profile test,conda -virus
+nextflow run main.nf -profile test,conda --virus
 # for bacterial reads
-nextflow run main.nf -profile test,conda -bacteria 
+nextflow run main.nf -profile test,conda --bacteria 
 ```
 
 The outputs of the pipeline will appear in the "nf_test_results" folder within the project directory.  You can update the output path in ```<FILE_NAME>```. 
