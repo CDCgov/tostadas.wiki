@@ -5,7 +5,7 @@ Expected Output:
 ```
 This is the default directory set in ``` nextflow.config```  for the provided test input files.
 
-#### (2) Change the ```submission_config``` parameter within ```{taxon}_test_params.config``` to the location of your personal submission config file. Note that we provide a virus and bacterial test config depending on the use case.
+#### (2) Change the ```submission_config``` parameter within ```test_params.config``` to the location of your personal submission config file. Note that we provide a virus and bacterial test config depending on the use case.
 
 :exclamation: You must have your personal submission configuration file set up before running the default parameters for the pipeline and/or if you plan on using sample submission at all. More information on setting this up can be found here: [More Information on Submission](https://github.com/CDCgov/tostadas/wiki/4.-Profile-Options-&-Input-Files#45-more-information-on-submission)
 
