@@ -49,5 +49,11 @@ mamba install -c bioconda nextflow
 ```
 :exclamation: Optionally, you may install nextflow without mamba by following the instructions found in the Nextflow Installation Documentaion Page: [Nextflow Install](https://www.nextflow.io/docs/latest/getstarted.html)
 
+#### (7) Ensure Nextflow was installed successfully by running ```nextflow -v```
 
+Expected Output:
+```
+nextflow version <CURRENT VERSION>
+```
+The exact version of Nextflow returned will differ from installation to installation.  It is important that the command execute successfully and a version number is returned.
 
