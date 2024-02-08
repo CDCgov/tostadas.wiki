@@ -37,10 +37,10 @@ Breakdown:
     * The pathogen type is specified as `virus`
 * `--sra`: 
     * `sra` is specified as the database to submit to
-* `--submission_wait_time`: 
-    * This parameter is optional. Running the pipeline with default parameters will trigger a wait time equal to # of samples * 180 seconds. This default parameter can be overridden by supplying an integer value to the `submission_wait_time` parameter.
 * `--genbank`: 
     * `genbank` is specified as the database to submit to
+* `--submission_wait_time`: 
+    * This parameter is optional. Running the pipeline with default parameters will trigger a wait time equal to # of samples * 180 seconds. This default parameter can be overridden by supplying an integer value to the `submission_wait_time` parameter.
 
 :exclamation: **Pre-requisite to submit to GenBank**: In order to submit to GenBank, the program `table2asn` must be executable in your local environment. Copy the program [table2asn](https://www.ncbi.nlm.nih.gov/genbank/table2asn/) to you tostadas/bin directory by running the following lines of code: 
 
@@ -69,6 +69,10 @@ Breakdown:
 
 * `--bacteria`: 
     * The pathogen type is specified as `bacteria`
-* `--genbank`: 
-    * `genbank` is specified as the database to submit to
+* `--download_bakta_db`: 
+    * This parameter is specified to 
+* `--bakta_db_type <light/full>`: 
+    * The BAKTA database type is defined in this parameter. `light` or `full` can be supplied as options for this parameter
+* `--bakta_db_path /path/to/bakta/db`: 
+    * The path to the BAKTA database is defined 
 
