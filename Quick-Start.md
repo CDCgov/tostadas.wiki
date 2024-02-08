@@ -50,7 +50,7 @@ wget https://ftp.ncbi.nlm.nih.gov/asn1-converters/by_program/table2asn/linux64.t
 gunzip linux64.table2asn.gz
 mv linux64.table2asn table2asn
 ```
-**2. Annotate bacterial assemblies and submit to GenBank and SRA **
+**2. Annotate bacterial assemblies and submit to GenBank and SRA**
 
 Required files: fasta files, metadata file
 
