@@ -32,7 +32,7 @@ TOSTADAS offers three optional annotation options:
 
     [VADR Example] (Link) 
 3. Bakta
-    * The Bakta workflow annotates fasta-formatted bacterial genomes & plasmids using the [Bakta](https://github.com/CDCgov/tostadas/tree/master#gene-annotation) software. This workflow requires single sample .fasta files, metadata in .xlsx format, and optional reference database for annotation (found [here](https://zenodo.org/records/7669534)). 
+    * The Bakta workflow annotates fasta-formatted bacterial genomes & plasmids using the [Bakta](https://github.com/CDCgov/tostadas/tree/master#gene-annotation) software. This workflow requires single sample .fasta files, metadata in .xlsx format, and a reference database for annotation (found [here](https://zenodo.org/records/7669534)). 
 
     [BAKTA Example] (Link) 
 
