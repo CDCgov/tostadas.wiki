@@ -32,5 +32,5 @@ gunzip linux64.table2asn.gz
 mv linux64.table2asn table2asn
 ```
 
-#### Required Files for Submission 
+### Required Files for Submission 
 **NOTES-PENDING** 
