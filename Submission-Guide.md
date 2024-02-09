@@ -1,8 +1,10 @@
 ### Toggling Submission:
-You will want to define whether to run the full pipeline with submission or without submission. This is defined within the standard_params.config file underneath the sub-workflow section as run_submission run_submission = true/false
-**NOTES-NEED TO CHANGE**
+You will want to define whether to run the full pipeline with submission or without submission using the `--submission` flag. By default the pipeline will submit to GenBank and SRA. If you want to submit to only SRA, specify `--genbank false --sra`. 
 
 ### Submission Pre-requisites:
+
+**Link to this guide and remove from previous section** 
+
 The submission component of the pipeline uses the processes that are directly integrated from [SeqSender](https://github.com/CDCgov/seqsender) public database submission pipeline. It has been developed to allow the user to create a config file to select which databases they would like to upload to and allows for any possible metadata fields by using a YAML to pair the database's metadata fields with your personal metadata field columns. The requirements for this portion of the pipeline to run are listed below.
 
 (A) Create Appropriate Accounts as needed for the [SeqSender](https://github.com/CDCgov/seqsender) public database submission pipeline integrated into TOSTADAS:
@@ -33,4 +35,4 @@ mv linux64.table2asn table2asn
 ```
 
 ### Required Files for Submission 
-**NOTES-PENDING** 
+- genbank 
