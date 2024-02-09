@@ -37,11 +37,20 @@ Certain parameters such as `-profile` and pathogen type (`--virus`) are required
 ### 4.3 Understanding Profiles and Environments:
 Within the nextflow pipeline the ```-profile``` parameter is required as an input. The profile option can be specified as `test`. If `test` is not specified, the **standard** profile will be run as the default. The test params should remain the same for testing purposes, but the standard profile can be changed to fit user preferences. The run environment is supplied as the second argument to the `profile` parameter. The options of `docker`, `singularity` or `conda` can passed in. As `conda` is unstable, we recommend you choose `singularity` or `docker`. 
 
-### 4.4 Toggling Submission:
+
+### 4.4 Running with Annotation:
 Now that your file paths are set within your standard.yml or standard.json or standard_params.config file, you will want to define whether to run the full pipeline with submission or without submission. This is defined within the standard_params.config file underneath the subworkflow section as run_submission ```run_submission = true/false```
 
-### 4.5 More Information on Submission:
-The submission component of the pipeline uses the processes that are directly integrated from [SeqSender](https://github.com/CDCgov/seqsender) public database submission pipeline. It has been developed to allow the user to create a config file to select which databases they would like to upload to and allows for any possible metadata fields by using a YAML to pair the database's metadata fields with your personal metadata field columns. The requirements for this portion of the pipeline to run are listed below.
+
+params listed here: https://github.com/CDCgov/tostadas/blob/dev/nextflow.config
+
+### 4.5 Running with Submission:
+Now that your file paths are set within your standard.yml or standard.json or nextflow.config file, you will want to define whether to run the full pipeline with submission or without submission. This is defined within the standard_params.config file underneath the subworkflow section as run_submission ```run_submission = true/false```
+
+**Q. Can we use standard.yml standard.json?** 
+
+#### More information on Submission: 
+The submission component of the pipeline is adapted from [SeqSender](https://github.com/CDCgov/seqsender) public database submission pipeline. It has been developed to allow the user to create a config file to select which databases they would like to upload to and allows for any possible metadata fields by using a YAML to pair the database's metadata fields with your personal metadata field columns. The requirements for this portion of the pipeline to run are listed below.
 
 (A) Create Appropriate Accounts as needed for the [SeqSender](https://github.com/CDCgov/seqsender) public database submission pipeline integrated into TOSTADAS:
 * NCBI: If uploading to NCBI archives such as BioSample/SRA/Genbank, you must complete the following steps: 
