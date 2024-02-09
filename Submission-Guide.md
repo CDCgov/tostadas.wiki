@@ -1,5 +1,3 @@
-# Submission Guide
-
 ### Toggling Submission:
 You will want to define whether to run the full pipeline with submission or without submission. This is defined within the standard_params.config file underneath the subworkflow section as run_submission run_submission = true/false
 
