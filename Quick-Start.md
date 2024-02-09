@@ -76,3 +76,13 @@ Breakdown:
 * `--bakta_db_path /path/to/bakta/db`: 
     * The path to the BAKTA database is defined 
 
+#### Use Case 2: Running Submission only without Annotation (Raw Files)
+Notes: you can only submit raw files to SRA, not to Genbank.   
+
+**1. Submit fastqs to SRA**
+Required files: fastq files, metadata file   
+```{bash}
+nextflow run main.nf -profile <test,standard>,<singularity,docker> --<virus,bacteria> --annotation false --sra --submission_wait_time 5
+```
+* `--annotation`: 
+    * The boolean option `false` is specified for the annotation parameter
