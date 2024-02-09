@@ -1,4 +1,4 @@
-### Environment Set-up 
+### Validate Environment 
 #### (1) Check that you are in the directory where the TOSTADAS repository was installed by running ```pwd```
 Expected Output:
 ```
