@@ -3,6 +3,8 @@ This section walks through the available parameters to customize your workflow.
 ### Input Files Required: 
 
 #### (A) This table lists the required files to run metadata validation and annotation:
+
+
 | Input files | File type | Description                                                                               |
 |-------------|-----------|-------------------------------------------------------------------------------------------|
 |Running Annotation and Submission ||
@@ -36,7 +38,7 @@ This section walks through the available parameters to customize your workflow.
 Parameters can be customized from the nextflow.config file or from the command line, through the use of flags.
 
 #### Customizing the nextflow.config
-The nextflow.config file is where parameters can be adjusted based on preference for running the pipeline. 
+The nextflow.config file is where default parameters can be overridden based on preference for running the pipeline. 
 
 Adjust your file inputs within standard_params.config ensuring accurate file paths for the inputs listed above.
 The params can be changed within the standard_params.config or you can change the standard.yml/standard.json file inside the params directory and pass it in with: -params-file <standard_params.yml or standard_params.json>
