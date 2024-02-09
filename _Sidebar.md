@@ -5,5 +5,6 @@
 > * [Environment Setup](https://github.com/CDCgov/tostadas/wiki/Installation#environment-setup)
 * [Quick Start](https://github.com/CDCgov/tostadas/wiki/Quick-Start)
 * [Profile Options and Input Files](https://github.com/CDCgov/tostadas/wiki/Profile-Options-&-Input-Files)
+* [Submission Guide](https://github.com/CDCgov/tostadas/wiki/Submission-Guide)
 * [Helpful Links](https://github.com/CDCgov/tostadas/wiki/Helpful-Links) 
 * [Get In Touch](https://github.com/CDCgov/tostadas/wiki/Get-in-Touch)
