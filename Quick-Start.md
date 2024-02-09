@@ -53,25 +53,25 @@ mv linux64.table2asn table2asn
 ```
 **2. Annotate bacterial assemblies and submit to GenBank and SRA**
 
-Required files: fasta files, metadata file
+Required files: fasta files, metadata file, a reference database
 
 (A) Download BAKTA Database
 
 ```{bash}
-nextflow run main.nf -profile <singularity/docker/conda> --bacteria --genbank --sra --submission_wait_time 5 --download_bakta_db --bakta_db_type <light/full>
+nextflow run main.nf -profile <singularity/docker/conda> --bacteria --genbank --sra --submission_wait_time 5 --download_bakta_db true --bakta_db_type <light/full>
 ```
 
 (B) Provide path to existing BAKTA Database
 
 ```{bash}
-nextflow run main.nf -profile <singularity/docker/conda> --bacteria --genbank --sra --submission_wait_time 5 --bakta_db_path 
+nextflow run main.nf -profile <singularity/docker/conda> --bacteria --genbank --sra --submission_wait_time 5 --bakta_db_path <path/to/bakta/db>
 ```
 Breakdown: 
 
 * `--bacteria`: 
     * The pathogen type is specified as `bacteria`
-* `--download_bakta_db`: 
-    * This parameter is specified to 
+* `--download_bakta_db <true/false>`: 
+    * This parameter must be specified as `true` or `false`
 * `--bakta_db_type <light/full>`: 
     * The BAKTA database type is defined in this parameter. `light` or `full` can be supplied as options for this parameter
 * `--bakta_db_path /path/to/bakta/db`: 
