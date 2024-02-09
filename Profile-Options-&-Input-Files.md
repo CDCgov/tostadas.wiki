@@ -32,7 +32,7 @@ Example: Modifying the path of the output directory
 ```bash
 nextflow run main.nf -profile test,singularity --virus --output_dir /path/to/output/dir
 ```
-Certain parameters such as `-profile` and pathogen type (`--virus`) are required, while others like `--output_dir` can be specified optionally. The complete list of parameters and the types of input that they require can be found under in the [Parameters](https://github.com/CDCgov/tostadas/wiki/Parameters) page.
+Certain parameters such as `-profile` and pathogen type (`--virus`) are required, while others like `--output_dir` can be specified optionally. The complete list of parameters and the types of input that they require can be found in the [Parameters](https://github.com/CDCgov/tostadas/wiki/Parameters) page.
 
 ### 4.3 Understanding Profiles and Environments:
 Within the nextflow pipeline the ```-profile``` parameter is required as an input. The profile option can be specified as `test`. If `test` is not specified, the **standard** profile will be run as the default. The test params should remain the same for testing purposes, but the standard profile can be changed to fit user preferences. The run environment is supplied as the second argument to the `profile` parameter. The options of `docker`, `singularity` or `conda` can passed in. As `conda` is unstable, we recommend you choose `singularity` or `docker`. 
