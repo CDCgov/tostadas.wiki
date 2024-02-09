@@ -8,6 +8,7 @@
 > * [Pipeline Execution Examples](https://github.com/CDCgov/tostadas/wiki/Quick-Start#pipeline-execution-examples)
 * [Profile Options and Input Files](https://github.com/CDCgov/tostadas/wiki/Profile-Options-&-Input-Files)
 * [Parameters](https://github.com/CDCgov/tostadas/wiki/Parameters)
+* [Outputs](https://github.com/CDCgov/tostadas/wiki/Outputs)
 * [Submission Guide](https://github.com/CDCgov/tostadas/wiki/Submission-Guide)
 * [Helpful Links](https://github.com/CDCgov/tostadas/wiki/Helpful-Links) 
 * [Get In Touch](https://github.com/CDCgov/tostadas/wiki/Get-in-Touch)
