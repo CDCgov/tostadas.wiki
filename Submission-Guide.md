@@ -34,36 +34,5 @@ gunzip linux64.table2asn.gz
 mv linux64.table2asn table2asn
 ```
 
-### Submission Entrypoints:
-
-There exist entrypoints that you can use to access specific processes. The entrypoints that can be specified for the submission portion of the pipeline include: 
-
-| Entrypoint           | Description                                                 |
-|----------------------|-------------------------------------------------------------|
-| only_submission      | Runs submission sub-workflow only. Requires specific inputs mentioned in the section _Required Files for Submission Entrypoint_ below                          |
-| only_initial_submission | Runs the initial submission process but not follow-up within the submission sub-workflow. Requires specific inputs mentioned in the section _Required Files for Submission Entrypoint_ below              |
-| only_update_submission  | Updates NCBI submissions. Requires specific inputs mentioned in the section _Required Files for Submission Entrypoint_ below                                |
-| only_validation_and_submission  | Runs the metadata validation and submission sub-workflows only. Requires specific inputs mentioned in the section _Required Files for Submission Entrypoint_ below                               |
-
-#### Required Files for Submission Entrypoints
-If you are using the ```only_submission``` or  ```only_initial_submission``` entrypoint, you must define the paths for the following parameters:
-
-* ```final_split_metas_path``` : path to the directory containing validated metadata files (one .tsv per sample). It may be easiest to first run the metadata validation entrypoint to help generate these files in the proper format.
-* ```final_split_fastas_path``` : path to the directory containing split fasta files (one .fasta per sample). This requires no special formatting, except that the sample name needs to match the metadata sample name.
-* ```final_annotated_files_path``` : path to the directory containing the cleaned and reformatted GFF files (one .gff per sample). GFF files need to be free of stop codons and features need to extend to the both ends. For example, the first feature needs to extend to coordinate 1. 
-
-It is preferred to use ```$projectDir``` to prefix the defined paths, which is a built-in variable for encoding the path to the **main.nf** file. Then, you can simply append it with the path relative to main.nf.
-
-For example, if your files are located in a directory named **test_files** immediately below the level where main.nf is, with separate directories for fasta, gff, and metadata files (called fasta, gff, and meta) inside it, then you would use the following:
- 
-```final_split_metas_path = $projectDir/test_files/meta```
-
-```final_split_fastas_path = $projectDir/test_files/fasta```
-
-```final_annotated_files_path = $projectDir/test_files/gff```
-
-You do have the option to use either relative paths (from where you are running the pipeline) or absolute paths, but this may introduce issues when running it on certain cloud/HPC environments.
-
-If you are using ```only_update_submission``` entrypoint, you must define the following parameter:
-
-* ```processed_samples``` : path to the directory containing outputs from initial submission
+#### Required Files for Submission 
+**PENDING** 
