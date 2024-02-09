@@ -4,6 +4,8 @@
 * [Installation](https://github.com/CDCgov/tostadas/wiki/Installation)
 > * [Environment Setup](https://github.com/CDCgov/tostadas/wiki/Installation#environment-setup)
 * [Quick Start](https://github.com/CDCgov/tostadas/wiki/Quick-Start)
+> * [Validate Environment](https://github.com/CDCgov/tostadas/wiki/Quick-Start#validate-environment) 
+> * [Pipeline Execution Examples](https://github.com/CDCgov/tostadas/wiki/Quick-Start#pipeline-execution-examples)
 * [Profile Options and Input Files](https://github.com/CDCgov/tostadas/wiki/Profile-Options-&-Input-Files)
 * [Submission Guide](https://github.com/CDCgov/tostadas/wiki/Submission-Guide)
 * [Helpful Links](https://github.com/CDCgov/tostadas/wiki/Helpful-Links) 
