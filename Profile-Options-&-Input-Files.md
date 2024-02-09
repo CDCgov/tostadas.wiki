@@ -25,31 +25,20 @@ This section walks through the available parameters to customize your workflow.
 | submission_config| .yaml    | configuration file for submitting to NCBI, sample versions can be found in repo       |
 
 ### 4.2 Customizing Parameters:
-Parameters can be customized from the `standard_params.config` file or from the command line, through the use of flags. 
-
-#### 4.2.1 Customizing the `standard_params.config`
-The standard_params.config file found within the `conf/` directory is where parameters can be adjusted based on preference for running the pipeline. First you will want to ensure the file paths are correctly set for the params listed above depending on your preference for submitting your results. 
- * Adjust your file inputs within standard_params.config ensuring accurate file paths for the inputs listed above.
- * The params can be changed within the standard_params.config or you can change the standard.yml/standard.json file inside the params directory and pass it in with: ```-params-file <standard_params.yml or standard_params.json>```
- 
-:exclamation: DO NOT EDIT the main.nf file or other paths in the nextflow.config unless familiar with editing nextflow workflows
-
-#### 4.2.2 Customizing Parameters from the Command Line
 
 Parameters can be customized during runtime by providing various flags after the `nextflow` command. 
 
 Example: Modifying the path of the output directory 
 ```bash
-nextflow run main.nf -profile test,conda,virus --output_dir /path/to/output/dir
+nextflow run main.nf -profile test,singularity --virus --output_dir /path/to/output/dir
 ```
-The complete list of parameters and the types of input that they require can be found under section 7. Parameters.
+The complete list of parameters and the types of input that they require can be found under in the [Parameters](Link) page.
 
 ### 4.3 Understanding Profiles and Environments:
-Within the nextflow pipeline the ```-profile``` option is required as an input. The profile options with the pipeline include test and standard. These two options can be seen listed in the nextflow.config file. The test params should remain the same for testing purposes, but the standard profile can be changed to fit user preferences. Also within the nextflow pipeline there is the use of varying run environments as the second profile input. Nextflow expects at least one option for both of these configurations to be passed in: ```-profile <test/standard>,<conda/docker/singularity>```
+Within the nextflow pipeline the ```-profile``` option is required as an input. The profile option can be specified as `test`. If `test` is not specified, the **standard** profile will be run as the default. The test params should remain the same for testing purposes, but the standard profile can be changed to fit user preferences. The run environment is supplied as the second arugument to the `profile` parameter. The options of `docker`, `singularity` or `conda` can passed in. As `conda` is unstable, we recommend you choose `singularity` or `docker`. 
 
 ### 4.4 Toggling Submission:
 Now that your file paths are set within your standard.yml or standard.json or standard_params.config file, you will want to define whether to run the full pipeline with submission or without submission. This is defined within the standard_params.config file underneath the subworkflow section as run_submission ```run_submission = true/false```
- * Apart from this main bifurcation, there exist entrypoints that you can use to access specific processes. More information is listed in the table below.
 
 ### 4.5 More Information on Submission:
 The submission component of the pipeline uses the processes that are directly integrated from [SeqSender](https://github.com/CDCgov/seqsender) public database submission pipeline. It has been developed to allow the user to create a config file to select which databases they would like to upload to and allows for any possible metadata fields by using a YAML to pair the database's metadata fields with your personal metadata field columns. The requirements for this portion of the pipeline to run are listed below.
