@@ -1,3 +1,4 @@
+### Environment Set-up 
 #### (1) Check that you are in the directory where the TOSTADAS repository was installed by running ```pwd```
 Expected Output:
 ```
@@ -10,7 +11,7 @@ This is the default directory set in ``` nextflow.config```  for the provided te
 :exclamation: You must have your personal submission configuration file set up before running the default parameters for the pipeline and/or if you plan on using sample submission at all. More information on setting this up can be found here: [More Information on Submission](https://github.com/CDCgov/tostadas/wiki/4.-Profile-Options-&-Input-Files#45-more-information-on-submission)
 
 
-#### (3) Pipeline Execution Examples 
+### Pipeline Execution Examples 
 
 We describe a few use-cases of the pipeline below. For more information on input parameters, refer to the documentation found in the following pages: 
 
