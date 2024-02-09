@@ -58,7 +58,7 @@ Within the nextflow pipeline the ```-profile``` parameter is required as an inpu
 
 
 ### Running with Annotation and Submission:
-By default, the pipeline will run the `annotation` and `submission` and sub-workflows. You may specify which databases to submit to using the database flags `--genbank` or `--sra`. 
+You will want to define whether to run the full pipeline with submission or without submission using the `--submission` flag and `--annotation` flags. By default the pipeline will run both sub-workflow. By default the pipeline will submit to GenBank and SRA. If you want to submit to only SRA, specify `--genbank false --sra`. 
 
 ```{bash}
 nextflow run main.nf -profile <singularity/docker/conda> --virus --genbank --sra --submission_wait_time 5
@@ -67,7 +67,8 @@ nextflow run main.nf -profile <singularity/docker/conda> --virus --genbank --sra
 params listed here: https://github.com/CDCgov/tostadas/blob/dev/nextflow.config
 
 ### Running Submission Only:
-By default, the pipeline will run the `annotation` and `submission` and sub-workflows. You may override this but using the `--submission` and `--annotation` flags. To run only submission, use the flag `--annotation false` in your nextflow command. 
+You will want to define whether to run the full pipeline with submission or without submission using the `--submission` and `--annotation` flags. By default, the pipeline will run both sub-workflows. To only run the submission sub-workflow, specify `--annotation false` 
+By default the pipeline will submit to GenBank and SRA. If you want to submit to only SRA, specify `--genbank false --sra`. 
 
 ❗ Note: you can only submit raw files to SRA, not to Genbank. 
 
