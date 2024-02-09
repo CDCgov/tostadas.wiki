@@ -1,10 +1,17 @@
 This section walks through the available parameters to customize your workflow.
 
-### 4.1 Input Files Required: 
+### Input Files Required: 
 
 #### (A) This table lists the required files to run metadata validation and annotation:
 | Input files | File type | Description                                                                               |
 |-------------|-----------|-------------------------------------------------------------------------------------------|
+|Running Annotation and Submission ||
+| fasta       | .fasta    | Single sample fasta sequence file(s)                                         |
+| metadata    | .xlsx     | Multi-sample metadata matching metadata spreadsheets provided in input_files              |
+|Running Submission only without Annotation (Raw Files)||
+| fasta       | .fasta    | Single sample fasta sequence file(s)                                         |
+| metadata    | .xlsx     | Multi-sample metadata matching metadata spreadsheets provided in input_files              |
+
 | fasta       | .fasta    | Single sample fasta sequence file(s)                                         |
 | metadata    | .xlsx     | Multi-sample metadata matching metadata spreadsheets provided in input_files              |
 | ref_fasta   | .fasta    | Reference genome to use for the  liftoff_submission branch of the pipeline                |
@@ -24,32 +31,55 @@ This section walks through the available parameters to customize your workflow.
 | ref_gff     | .gff      | Reference GFF3 file to use for the  liftoff_submission branch of  the pipeline            | 
 | submission_config| .yaml    | configuration file for submitting to NCBI, sample versions can be found in repo       |
 
-### 4.2 Customizing Parameters:
+### Customizing Parameters:
 
-Parameters can be customized during runtime by providing various flags after the `nextflow` command. 
+Parameters can be customized from the nextflow.config file or from the command line, through the use of flags.
+
+#### Customizing the nextflow.config
+The nextflow.config file is where parameters can be adjusted based on preference for running the pipeline. 
+
+Adjust your file inputs within standard_params.config ensuring accurate file paths for the inputs listed above.
+The params can be changed within the standard_params.config or you can change the standard.yml/standard.json file inside the params directory and pass it in with: -params-file <standard_params.yml or standard_params.json>
+
+❗ DO NOT EDIT the main.nf file unless familiar with editing nextflow workflows
+
+#### Customizing Parameters from the Command Line
+Parameters can be overridden during runtime by providing various flags to the `nextflow` command. 
 
 Example: Modifying the path of the output directory 
 ```bash
 nextflow run main.nf -profile test,singularity --virus --output_dir /path/to/output/dir
 ```
-Certain parameters such as `-profile` and pathogen type (`--virus`) are required, while others like `--output_dir` can be specified optionally. The complete list of parameters and the types of input that they require can be found in the [Parameters](https://github.com/CDCgov/tostadas/wiki/Parameters) page.
+Certain parameters such as `-profile` and pathogen type (`--virus`) are required, while others like `--output_dir` can be specified optionally. 
+The complete list of parameters and the types of input that they require can be found in the [Parameters](https://github.com/CDCgov/tostadas/wiki/Parameters) page.
 
-### 4.3 Understanding Profiles and Environments:
-Within the nextflow pipeline the ```-profile``` parameter is required as an input. The profile option can be specified as `test`. If `test` is not specified, the **standard** profile will be run as the default. The test params should remain the same for testing purposes, but the standard profile can be changed to fit user preferences. The run environment is supplied as the second argument to the `profile` parameter. The options of `docker`, `singularity` or `conda` can passed in. As `conda` is unstable, we recommend you choose `singularity` or `docker`. 
+### Understanding Profiles and Environments:
+Within the nextflow pipeline the ```-profile``` parameter is required as an input. The profile option can be specified as `test`. If `test` is not specified, parameters are read from the `nextflow.config` file. The test params should remain the same for testing purposes, but the standard profile can be changed to fit user preferences. The run environment is supplied as the second argument to the `profile` parameter. The options of `docker`, `singularity` or `conda` can passed in. The `conda` environment is less stable than the `docker` or `singularity`. we recommend you choose `docker` or `singularity` when running the pipeline. 
 
 
-### 4.4 Running with Annotation:
-Now that your file paths are set within your standard.yml or standard.json or standard_params.config file, you will want to define whether to run the full pipeline with submission or without submission. This is defined within the standard_params.config file underneath the subworkflow section as run_submission ```run_submission = true/false```
+### Running with Annotation and Submission:
+By default, the pipeline will run the `annotation` and `submission` and sub-workflows. You may specify which databases to submit to using the database flags `--genbank` or `--sra`. 
 
+```{bash}
+nextflow run main.nf -profile <singularity/docker/conda> --virus --genbank --sra --submission_wait_time 5
+```
 
 params listed here: https://github.com/CDCgov/tostadas/blob/dev/nextflow.config
 
-### 4.5 Running with Submission:
-Now that your file paths are set within your standard.yml or standard.json or nextflow.config file, you will want to define whether to run the full pipeline with submission or without submission. This is defined within the standard_params.config file underneath the subworkflow section as run_submission ```run_submission = true/false```
+### Running Submission Only:
+By default, the pipeline will run the `annotation` and `submission` and sub-workflows. You may override this but using the `--submission` and `--annotation` flags. To run only submission, use the flag `--annotation false` in your nextflow command. 
+
+❗ Note: you can only submit raw files to SRA, not to Genbank. 
+
+```{bash}
+nextflow run main.nf -profile <test,standard>,<singularity,docker> --<virus,bacteria> --annotation false --sra --submission_wait_time 5 
+```
+
+Now that your file paths are set within your standard.yml or standard.json or nextflow.config file, you will want to define whether to run the full pipeline with submission or without submission. This is defined within the standard_params.config file underneath the subworkflow section as submission ```submission = true/false```
 
 **Q. Can we use standard.yml standard.json?** 
 
-#### More information on Submission: 
+#### Submission Pre-requisites: 
 The submission component of the pipeline is adapted from [SeqSender](https://github.com/CDCgov/seqsender) public database submission pipeline. It has been developed to allow the user to create a config file to select which databases they would like to upload to and allows for any possible metadata fields by using a YAML to pair the database's metadata fields with your personal metadata field columns. The requirements for this portion of the pipeline to run are listed below.
 
 (A) Create Appropriate Accounts as needed for the [SeqSender](https://github.com/CDCgov/seqsender) public database submission pipeline integrated into TOSTADAS:
