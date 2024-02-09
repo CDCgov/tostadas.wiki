@@ -32,10 +32,10 @@ Example: Modifying the path of the output directory
 ```bash
 nextflow run main.nf -profile test,singularity --virus --output_dir /path/to/output/dir
 ```
-The complete list of parameters and the types of input that they require can be found under in the [Parameters](Link) page.
+Certain parameters such as `-profile` and pathogen type (`--virus`) are required, while others like `--output_dir` can be specified optionally. The complete list of parameters and the types of input that they require can be found under in the [Parameters](https://github.com/CDCgov/tostadas/wiki/Parameters) page.
 
 ### 4.3 Understanding Profiles and Environments:
-Within the nextflow pipeline the ```-profile``` option is required as an input. The profile option can be specified as `test`. If `test` is not specified, the **standard** profile will be run as the default. The test params should remain the same for testing purposes, but the standard profile can be changed to fit user preferences. The run environment is supplied as the second arugument to the `profile` parameter. The options of `docker`, `singularity` or `conda` can passed in. As `conda` is unstable, we recommend you choose `singularity` or `docker`. 
+Within the nextflow pipeline the ```-profile``` parameter is required as an input. The profile option can be specified as `test`. If `test` is not specified, the **standard** profile will be run as the default. The test params should remain the same for testing purposes, but the standard profile can be changed to fit user preferences. The run environment is supplied as the second argument to the `profile` parameter. The options of `docker`, `singularity` or `conda` can passed in. As `conda` is unstable, we recommend you choose `singularity` or `docker`. 
 
 ### 4.4 Toggling Submission:
 Now that your file paths are set within your standard.yml or standard.json or standard_params.config file, you will want to define whether to run the full pipeline with submission or without submission. This is defined within the standard_params.config file underneath the subworkflow section as run_submission ```run_submission = true/false```
@@ -46,7 +46,7 @@ The submission component of the pipeline uses the processes that are directly in
 (A) Create Appropriate Accounts as needed for the [SeqSender](https://github.com/CDCgov/seqsender) public database submission pipeline integrated into TOSTADAS:
 * NCBI: If uploading to NCBI archives such as BioSample/SRA/Genbank, you must complete the following steps: 
 
-    1. Create a center account: Contact the following e-mail for account creation : `sra@ncbi.nlm.nih.gov ` and provide the following infomation: 
+    1. Create a center account: Contact the following e-mail for account creation: `sra@ncbi.nlm.nih.gov ` and provide the following information: 
         * Suggested center abbreviation (16 char max)
         * Center name (full), center URL & mailing address (including country and postcode)
         * Phone number (main phone for center or lab)
@@ -55,7 +55,7 @@ The submission component of the pipeline uses the processes that are directly in
         * Whether you intend to submit via FTP or command line Aspera (ascp)
     2. Gain access to an upload directory: Following center account creation, a test area and a production area will be created. Deposit the XML file and related data files into a directory and follow the instructions SRA provides via email to indicate when files are ready to trigger the pipeline.
 
-* GISAID: A GISAID account is required for submission to GISAID, you can register for an account at https://www.gisaid.org/. Test submissions are first required before a final submission can be made. When your first test submission is complete contact GISAID at hcov-19@gisaid.org to recieve a personal CID. GISAID support is not yet implemented but it may be added in the future.
+* GISAID: A GISAID account is required for submission to GISAID, you can register for an account at https://www.gisaid.org/. Test submissions are first required before a final submission can be made. When your first test submission is complete contact GISAID at hcov-19@gisaid.org to receive a personal CID. GISAID support is not yet implemented but it may be added in the future.
 
 (B) Config File Set-up:
 * The template for the submission config file can be found in bin/default_config_files within the repo. This is where you can edit the various parameters you want to include in your submission. Read more at the [SeqSender docs](https://cdcgov.github.io/seqsender/#id_3-config-file-creation).
