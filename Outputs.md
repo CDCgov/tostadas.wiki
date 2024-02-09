@@ -1,6 +1,6 @@
 The following section walks through the outputs from the pipeline.
 
-### 6.1 Pipeline Overview:
+### Pipeline Overview:
 The workflow will generate outputs in the following order:
 
 * Validation
@@ -13,9 +13,9 @@ The workflow will generate outputs in the following order:
     * Annotates sample genomes outputting .gff
 * Submission
     * Formats for database submission
-    * This section runs twice, with the second run occuring after a wait time to allow for all samples to be uploaded to NCBI. Entrypoint `only_update_submission` can be run as many times as necessary until all files are fully uploaded.
+    * This section runs twice, with the second run occurring after a wait time to allow for all samples to be uploaded to NCBI.
 
-### 6.2 Output Directory Formatting:
+### Output Directory Formatting:
 The outputs are recorded in the directory specified within the nextflow.config file and will contain the following:
 * validation_outputs (name configurable with `val_output_dir`)
     * name of metadata sample file
@@ -23,6 +23,7 @@ The outputs are recorded in the directory specified within the nextflow.config f
         * fasta
         * tsv_per_sample
 * liftoff_outputs (name configurable with `final_liftoff_output_dir`)
+**CHECK - Mentioned twice in nextflow.config) 
     * name of metadata sample file
         * errors
         * fasta
@@ -48,7 +49,7 @@ The outputs are recorded in the directory specified within the nextflow.config f
         * terminal_outputs
         * commands_used
 
-### 6.3 Understanding Pipeline Outputs:
+### Understanding Pipeline Outputs:
 The pipeline outputs include: 
 * metadata.tsv files for each sample 
 * separate fasta files for each sample
@@ -56,4 +57,3 @@ The pipeline outputs include:
 * separate tbl files containing feature information for each sample
 * submission log file
     * This output is found in the submission_outputs file in your specified output_directory
-    * If the file can not be found you can run the `only_update_submission` entrypoint for the pipeline 
