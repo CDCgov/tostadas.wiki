@@ -53,8 +53,11 @@ nextflow run main.nf -profile test,singularity --virus -params-file <standard_pa
 Default parameters can be also be overridden by making changes to the nextflow.config file located in the project directory. By default, if the `test` option is not provided during runtime, the run configuration will be read from the `nextflow.config` file. 
 
 ### Understanding Profiles and Environments:
-Within the nextflow pipeline the ```-profile``` parameter is required to specify the computing environment of the run. The options of `docker`, `singularity` or `conda` can passed in. The `conda` environment is less stable than the `docker` or `singularity`. we recommend you choose `docker` or `singularity` when running the pipeline. 
-Optionally, the `test` option can be specified in the `profile` parameter. If `test` is not specified, parameters are read from the `nextflow.config` file. The test params should remain the same for testing purposes, but the standard profile can be changed to fit user preferences. 
+Within the nextflow pipeline the ```-profile``` parameter is required to specify the computing environment of the run. The options of `docker`, `singularity` or `conda` can passed in. The `conda` environment is less stable than the `docker` or `singularity`. We recommend you choose `docker` or `singularity` when running the pipeline. 
+
+Optionally, the `test` option can be specified in the `--profile` parameter. If `test` is not specified, parameters are read from the `nextflow.config` file. The test params should remain the same for testing purposes, but the standard profile can be changed to fit user preferences. 
+
+**Q. should I remove the last line**
 
 ### Running with Annotation and Submission:
 You will want to define whether to run the full pipeline with submission or without submission using the `--submission` and `--annotation` flags. By default the pipeline will run both sub-workflows and submit to submit to GenBank and SRA. If you want to submit to only SRA, specify `--genbank false --sra`. 
@@ -62,6 +65,7 @@ You will want to define whether to run the full pipeline with submission or with
 ```{bash}
 nextflow run main.nf -profile <singularity/docker/conda> --virus --genbank --sra --submission_wait_time 5
 ```
+**Q. are --genbank and --sra required? ** 
 
 ### Running Submission Only:
 You will want to define whether to run the full pipeline with submission or without submission using the `--submission` and `--annotation` flags. By default, the pipeline will run both sub-workflows. To only run the submission sub-workflow, specify `--annotation false` 
