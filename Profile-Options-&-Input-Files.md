@@ -2,50 +2,35 @@ This section walks through the available parameters to customize your workflow.
 
 ### Input Files Required: 
 
-#### (A) This table lists the required files to run metadata validation and annotation:
-
-
+#### (A) Running Annotation and Submission: 
 | Input files | File type | Description                                                                               |
 |-------------|-----------|-------------------------------------------------------------------------------------------|
-|Running Annotation and Submission ||
 | fasta       | .fasta    | Single sample fasta sequence file(s)                                         |
-| metadata    | .xlsx     | Multi-sample metadata matching metadata spreadsheets provided in input_files              |
-|Running Submission only without Annotation (Raw Files)||
-| fasta       | .fasta    | Single sample fasta sequence file(s)                                         |
-| metadata    | .xlsx     | Multi-sample metadata matching metadata spreadsheets provided in input_files              |
-
-| fasta       | .fasta    | Single sample fasta sequence file(s)                                         |
-| metadata    | .xlsx     | Multi-sample metadata matching metadata spreadsheets provided in input_files              |
-| ref_fasta   | .fasta    | Reference genome to use for the  liftoff_submission branch of the pipeline                |
-| ref_gff     | .gff      | Reference GFF3 file to use for the  liftoff_submission branch of  the pipeline            | 
-
-
-** Please note that the pipeline expects ONLY pre-split FASTA files, where each FASTA file contains only the sequence(s) associated with its corresponding sample. The name of each FASTA file corresponding to a particular sample must be placed within your metadata sheet under **fasta_file_name**. 
-
-[Here](https://github.com/CDCgov/tostadas/blob/b904111d78262efb82589bdd72b0482f27770f87/assets/custom_meta_fields/custom_fields_MPXV_metadata_Sample_Run_1.xlsx) is an example of how this would look like. 
-
-#### (B) This table lists the required files to run with submission: 
-| Input files | File type | Description                                                                               |
-|-------------|-----------|-------------------------------------------------------------------------------------------|
-| fasta       | .fasta    | Single sample fasta sequence file(s) sequences                                        |
 | metadata    | .xlsx     | Multi-sample metadata matching metadata spreadsheets provided in input_files              |
 | ref_fasta   | .fasta    | Reference genome to use for the  liftoff_submission branch of the pipeline                |
 | ref_gff     | .gff      | Reference GFF3 file to use for the  liftoff_submission branch of  the pipeline            | 
 | submission_config| .yaml    | configuration file for submitting to NCBI, sample versions can be found in repo       |
 
+#### (B) Running Submission only without Annotation (Raw Files)
+| Input files | File type | Description                                                                               |
+|-------------|-----------|-------------------------------------------------------------------------------------------|
+| fastq    **(?)**   | .fastq    | Single sample fastq sequence file(s)                                         |
+| metadata    | .xlsx     | Multi-sample metadata matching metadata spreadsheets provided in input_files              |
+| submission_config| .yaml    | configuration file for submitting to NCBI, sample versions can be found in repo       |
+
+#### (C) Submission only with User-provided Annotation files 
+| Input files | File type | Description                                                                               |
+|-------------|-----------|-------------------------------------------------------------------------------------------|
+| fasta       | .fasta    | Single sample fasta sequence file(s)                                         |
+| metadata    | .xlsx     | Multi-sample metadata matching metadata spreadsheets provided in input_files              |
+| gff         | .gff      | Single sample gff file(s)   | 
+| submission_config| .yaml    | configuration file for submitting to NCBI, sample versions can be found in repo       |
+
 ### Customizing Parameters:
 
-Parameters can be customized from the nextflow.config file or from the command line, through the use of flags.
+Parameters can be customized in from the command line or by modifying one of the following configuration files: standard.json, standard.yml or nextflow.config. 
 
-#### Customizing the nextflow.config
-The nextflow.config file is where default parameters can be overridden based on preference for running the pipeline. 
-
-Adjust your file inputs within standard_params.config ensuring accurate file paths for the inputs listed above.
-The params can be changed within the standard_params.config or you can change the standard.yml/standard.json file inside the params directory and pass it in with: -params-file <standard_params.yml or standard_params.json>
-
-❗ DO NOT EDIT the main.nf file unless familiar with editing nextflow workflows
-
-#### Customizing Parameters from the Command Line
+#### 1. Customizing parameters from the command line: 
 Parameters can be overridden during runtime by providing various flags to the `nextflow` command. 
 
 Example: Modifying the path of the output directory 
@@ -55,18 +40,28 @@ nextflow run main.nf -profile test,singularity --virus --output_dir /path/to/out
 Certain parameters such as `-profile` and pathogen type (`--virus`) are required, while others like `--output_dir` can be specified optionally. 
 The complete list of parameters and the types of input that they require can be found in the [Parameters](https://github.com/CDCgov/tostadas/wiki/Parameters) page.
 
-### Understanding Profiles and Environments:
-Within the nextflow pipeline the ```-profile``` parameter is required as an input. The profile option can be specified as `test`. If `test` is not specified, parameters are read from the `nextflow.config` file. The test params should remain the same for testing purposes, but the standard profile can be changed to fit user preferences. The run environment is supplied as the second argument to the `profile` parameter. The options of `docker`, `singularity` or `conda` can passed in. The `conda` environment is less stable than the `docker` or `singularity`. we recommend you choose `docker` or `singularity` when running the pipeline. 
+#### 2. Customizing parameters by modifying the standard.json or standard.yml files: 
 
+Default parameters can be overridden by making changes to either the standard.yml or standard.json files located in the ./params directory. To modify the run with the updated parameters, use the `-params-file` runtime parameter and specify which file contains the updated parameters. 
+
+Example: 
+```bash
+nextflow run main.nf -profile test,singularity --virus -params-file <standard_params.yml or standard_params.json>
+```
+
+#### 3. Customizing parameters by modifying the nextflow.config file: 
+Default parameters can be also be overridden by making changes to the nextflow.config file located in the project directory. By default, if the `test` option is not provided during runtime, the run configuration will be read from the `nextflow.config` file. 
+
+### Understanding Profiles and Environments:
+Within the nextflow pipeline the ```-profile``` parameter is required to specify the computing environment of the run. The options of `docker`, `singularity` or `conda` can passed in. The `conda` environment is less stable than the `docker` or `singularity`. we recommend you choose `docker` or `singularity` when running the pipeline. 
+Optionally, the `test` option can be specified in the `profile` parameter. If `test` is not specified, parameters are read from the `nextflow.config` file. The test params should remain the same for testing purposes, but the standard profile can be changed to fit user preferences. 
 
 ### Running with Annotation and Submission:
-You will want to define whether to run the full pipeline with submission or without submission using the `--submission` flag and `--annotation` flags. By default the pipeline will run both sub-workflow. By default the pipeline will submit to GenBank and SRA. If you want to submit to only SRA, specify `--genbank false --sra`. 
+You will want to define whether to run the full pipeline with submission or without submission using the `--submission` and `--annotation` flags. By default the pipeline will run both sub-workflows and submit to submit to GenBank and SRA. If you want to submit to only SRA, specify `--genbank false --sra`. 
 
 ```{bash}
 nextflow run main.nf -profile <singularity/docker/conda> --virus --genbank --sra --submission_wait_time 5
 ```
-
-params listed here: https://github.com/CDCgov/tostadas/blob/dev/nextflow.config
 
 ### Running Submission Only:
 You will want to define whether to run the full pipeline with submission or without submission using the `--submission` and `--annotation` flags. By default, the pipeline will run both sub-workflows. To only run the submission sub-workflow, specify `--annotation false` 
@@ -78,7 +73,7 @@ By default the pipeline will submit to GenBank and SRA. If you want to submit to
 nextflow run main.nf -profile <test,standard>,<singularity,docker> --<virus,bacteria> --annotation false --sra --submission_wait_time 5 
 ```
 
-Now that your file paths are set within your standard.yml or standard.json or nextflow.config file, you will want to define whether to run the full pipeline with submission or without submission. This is defined within the standard_params.config file underneath the subworkflow section as submission ```submission = true/false```
+Now that your file paths are set within your standard.yml or standard.json or nextflow.config file, you will want to define whether to run the full pipeline with submission or without submission. This is defined within the standard_params.config file underneath the sub-workflow section as submission ```submission = true/false```
 
 **Q. Can we use standard.yml standard.json?** 
 
