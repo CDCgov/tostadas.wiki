@@ -35,7 +35,7 @@ mamba env create -n tostadas -f environment.yml
 ```bash
 conda create --name tostadas
 ```
-
+This conda environment will be used to install Nextflow. 
 #### (5) Activate the environment. 
 ```bash
 conda activate tostadas
