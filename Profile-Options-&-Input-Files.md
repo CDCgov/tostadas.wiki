@@ -2,30 +2,22 @@ This section walks through the available parameters to customize your workflow.
 
 ### Input Files Required: 
 
-#### (A) Running Annotation and Submission: 
+#### (A) Running Annotation and Submission to GenBank and SRA:
 | Input files | File type | Description                                                                               |
 |-------------|-----------|-------------------------------------------------------------------------------------------|
 | fasta       | .fasta    | Single sample fasta sequence file(s)                                         |
+| fastq       | .fastq    | Single sample fastq sequence file(s)                                         |
 | metadata    | .xlsx     | Multi-sample metadata matching metadata spreadsheets provided in input_files              |
 | ref_fasta   | .fasta    | Reference genome to use for the  liftoff_submission branch of the pipeline                |
 | ref_gff     | .gff      | Reference GFF3 file to use for the  liftoff_submission branch of  the pipeline            | 
 | submission_config| .yaml    | configuration file for submitting to NCBI, sample versions can be found in repo       |
 
-if sra also need fastq, if genbank only fasta
-
-#### (B) Running SRA Submission only without Annotation (Raw Files)
+#### (B) Running SRA Submission Only: 
 | Input files | File type | Description                                                                               |
 |-------------|-----------|-------------------------------------------------------------------------------------------|
-| fastq    **(?)**   | .fastq    | Single sample fastq sequence file(s)                                         |
+| fastq       | .fastq    | Single sample fastq sequence file(s)                                         |
 | metadata    | .xlsx     | Multi-sample metadata matching metadata spreadsheets provided in input_files              |
 | submission_config| .yaml    | configuration file for submitting to NCBI, sample versions can be found in repo       |
-
-
-
-Table 1 Full (Genbank and SRA) 
-
-Table 2 Only SRA Submission 
-
 
 ### Customizing Parameters:
 
@@ -56,9 +48,7 @@ Default parameters can be also be overridden by making changes to the nextflow.c
 ### Understanding Profiles and Environments:
 Within the nextflow pipeline the ```-profile``` parameter is required to specify the computing environment of the run. The options of `docker`, `singularity` or `conda` can passed in. The `conda` environment is less stable than the `docker` or `singularity`. We recommend you choose `docker` or `singularity` when running the pipeline. 
 
-Optionally, the `test` option can be specified in the `--profile` parameter. If `test` is not specified, parameters are read from the `nextflow.config` file. The test params should remain the same for testing purposes, but the standard profile can be changed to fit user preferences. 
-
-**Q. should I remove the last line**
+Optionally, the `test` option can be specified in the `-profile` parameter. If `test` is not specified, parameters are read from the `nextflow.config` file. The test params should remain the same for testing purposes.
 
 ### Running with Annotation and Submission:
 You will want to define whether to run the full pipeline with submission or without submission using the `--submission` and `--annotation` flags. By default the pipeline will run both sub-workflows and submit to submit to GenBank and SRA. If you want to submit to only SRA, specify `--genbank false --sra`. 
@@ -66,7 +56,6 @@ You will want to define whether to run the full pipeline with submission or with
 ```{bash}
 nextflow run main.nf -profile <singularity/docker/conda> --virus --genbank --sra --submission_wait_time 5
 ```
-**Q. are --genbank and --sra required? ** 
 
 ### Running Submission Only:
 You will want to define whether to run the full pipeline with submission or without submission using the `--submission` and `--annotation` flags. By default, the pipeline will run both sub-workflows. To only run the submission sub-workflow, specify `--annotation false` 
@@ -77,8 +66,6 @@ By default the pipeline will submit to GenBank and SRA. If you want to submit to
 ```{bash}
 nextflow run main.nf -profile <test,standard>,<singularity,docker> --<virus,bacteria> --annotation false --sra --submission_wait_time 5 
 ```
-
-**Q. Can we use standard.yml standard.json?** 
 
 #### Submission Pre-requisites: 
 The submission component of the pipeline is adapted from [SeqSender](https://github.com/CDCgov/seqsender) public database submission pipeline. It has been developed to allow the user to create a config file to select which databases they would like to upload to and allows for any possible metadata fields by using a YAML to pair the database's metadata fields with your personal metadata field columns. The requirements for this portion of the pipeline to run are listed below.
