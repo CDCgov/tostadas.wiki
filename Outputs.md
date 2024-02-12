@@ -23,7 +23,6 @@ The outputs are recorded in the directory specified within the nextflow.config f
         * fasta
         * tsv_per_sample
 * liftoff_outputs (name configurable with `final_liftoff_output_dir`)
-**CHECK - Mentioned twice in nextflow.config) 
     * name of metadata sample file
         * errors
         * fasta
