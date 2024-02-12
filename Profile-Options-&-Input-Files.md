@@ -11,20 +11,21 @@ This section walks through the available parameters to customize your workflow.
 | ref_gff     | .gff      | Reference GFF3 file to use for the  liftoff_submission branch of  the pipeline            | 
 | submission_config| .yaml    | configuration file for submitting to NCBI, sample versions can be found in repo       |
 
-#### (B) Running Submission only without Annotation (Raw Files)
+if sra also need fastq, if genbank only fasta
+
+#### (B) Running SRA Submission only without Annotation (Raw Files)
 | Input files | File type | Description                                                                               |
 |-------------|-----------|-------------------------------------------------------------------------------------------|
 | fastq    **(?)**   | .fastq    | Single sample fastq sequence file(s)                                         |
 | metadata    | .xlsx     | Multi-sample metadata matching metadata spreadsheets provided in input_files              |
 | submission_config| .yaml    | configuration file for submitting to NCBI, sample versions can be found in repo       |
 
-#### (C) Submission only with User-provided Annotation files 
-| Input files | File type | Description                                                                               |
-|-------------|-----------|-------------------------------------------------------------------------------------------|
-| fasta       | .fasta    | Single sample fasta sequence file(s)                                         |
-| metadata    | .xlsx     | Multi-sample metadata matching metadata spreadsheets provided in input_files              |
-| gff         | .gff      | Single sample gff file(s)   | 
-| submission_config| .yaml    | configuration file for submitting to NCBI, sample versions can be found in repo       |
+
+
+Table 1 Full (Genbank and SRA) 
+
+Table 2 Only SRA Submission 
+
 
 ### Customizing Parameters:
 
