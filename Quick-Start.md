@@ -20,6 +20,34 @@ We describe a few use-cases of the pipeline below. For more information on input
 
 :exclamation: Note: For all use cases, the paths to the *required files* should be specified in the nextflow.config file or the params.yaml file. 
 
+#### Basic Usage: 
+
+Before we dive into the more complex use-cases of the pipeline, let's look at the most basic way the pipeline can be run: 
+
+```{bash}
+nextflow run main.nf -profile <singularity/docker/conda> --virus
+``` 
+* `-profile`: 
+    * This parameter is required to specify the run-time environment (singularity, docker or conda). Conda implementation is less stable, singularity or docker is recommended. 
+    * Optionally, you may specify `test` as an additional argument to this parameter. If `test` is not provided as an option, the pipeline will run using the configurations found in the nextflow.config file. Example: 
+
+```{bash}
+nextflow run main.nf -profile singularity,test --virus
+``` 
+* `--virus`: 
+    * The pathogen type must be specified in order for the pipeline to run. Here `virus` is specified. 
+
+#### Providing additional parameters through the command line:
+Parameters can be overridden during runtime by providing various flags to the nextflow command. 
+
+**1. Modifying the Submission Wait Time**
+
+By default, the default parameters will trigger a wait time equal to # of samples * 180 seconds. This default can be overridden by running the following command instead:
+
+```{bash}
+nextflow run main.nf -profile <singularity/docker/conda> --virus --submission_wait_time <integer value> 
+``` 
+
 #### Use Case 1: Running Annotation and Submission 
  
 **1. Annotate viral assemblies and submit to GenBank and SRA**
@@ -33,7 +61,7 @@ nextflow run main.nf -profile <singularity/docker/conda> --virus --genbank --sra
 Breakdown: 
 
 * `-profile`: 
-    * This parameter is required. Specify the profile and run-time environment (singularity, docker or conda). Conda implementation is less stable, singularity or docker is recommended. 
+    * This parameter is required to specify the run-time environment(singularity, docker or conda). Optionally, you may specify the `test` option to this parameter. Conda implementation is less stable, singularity or docker is recommended. 
 * `--virus`: 
     * The pathogen type is specified as `virus`
 * `--sra`: 
