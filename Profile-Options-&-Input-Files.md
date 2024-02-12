@@ -73,8 +73,6 @@ By default the pipeline will submit to GenBank and SRA. If you want to submit to
 nextflow run main.nf -profile <test,standard>,<singularity,docker> --<virus,bacteria> --annotation false --sra --submission_wait_time 5 
 ```
 
-Now that your file paths are set within your standard.yml or standard.json or nextflow.config file, you will want to define whether to run the full pipeline with submission or without submission. This is defined within the standard_params.config file underneath the sub-workflow section as submission ```submission = true/false```
-
 **Q. Can we use standard.yml standard.json?** 
 
 #### Submission Pre-requisites: 
