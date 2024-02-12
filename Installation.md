@@ -23,7 +23,7 @@ export PATH="$HOME/mambaforge/bin:$PATH"
 
 If you want to create the full-conda environment needed to run the pipeline outside of Nextflow (this enables you to run individual python scripts), then proceed with step **4a**. 
 
-If you want to run the pipeline using nextflow only (this will be most users), proceed with step 4b. Nextflow will handle environment creation and you would only need to install the nextflow package locally vs the entire environment.
+If you want to run the pipeline using nextflow only (this will be most users), proceed with step **4b**. Nextflow will handle environment creation and you would only need to install the nextflow package locally vs the entire environment.
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **(4a) Create the conda environment and install the dependencies set in your environment.yml:**   
 
