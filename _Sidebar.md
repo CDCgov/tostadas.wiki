@@ -9,4 +9,5 @@
 * [Profile Options and Input Files](https://github.com/CDCgov/tostadas/wiki/Profile-Options-&-Input-Files)
 * [Parameters](https://github.com/CDCgov/tostadas/wiki/Parameters)
 * [Outputs](https://github.com/CDCgov/tostadas/wiki/Outputs)
+* [CDC User Guide](https://github.com/CDCgov/tostadas/wiki/CDC-User-Guide)
 * [Get In Touch](https://github.com/CDCgov/tostadas/wiki/Get-in-Touch)
