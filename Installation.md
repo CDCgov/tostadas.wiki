@@ -1,6 +1,6 @@
 ## Environment Setup 
 
-:exclamation: Note: If you are a CDC user, please follow the set-up instructions found on Page X - [CDC User Guide](Link)
+:exclamation: Note: If you are a CDC user, please follow the set-up instructions found on this page: [CDC User Guide](https://github.com/CDCgov/tostadas/wiki/CDC-User-Guide)
 
 #### (1) Clone the repository to your local machine:  
 ```bash
