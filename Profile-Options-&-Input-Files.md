@@ -21,7 +21,7 @@ This section walks through the available parameters to customize your workflow.
 
 ### Customizing Parameters:
 
-Parameters can be customized in from the command line or by modifying one of the following configuration files: standard.json, standard.yml or nextflow.config. 
+Parameters can be customized from the command line or by modifying one of the following configuration files: standard.json, standard.yml or nextflow.config. 
 
 #### 1. Customizing parameters from the command line: 
 Parameters can be overridden during runtime by providing various flags to the `nextflow` command. 
