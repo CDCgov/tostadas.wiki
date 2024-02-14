@@ -63,15 +63,15 @@ nextflow run main.nf -profile <singularity/docker/conda> --virus --genbank --sra
 Breakdown: 
 
 * `-profile`: 
-    * This parameter is required to specify the run-time environment(singularity, docker or conda). Optionally, you may specify the `test` option to this parameter. Conda implementation is less stable, singularity or docker is recommended. 
+    * Compute environment is specified
 * `--virus`: 
-    * The pathogen type is specified as `virus`
+    * Pathogen type is specified as `virus`
 * `--sra`: 
     * `sra` is specified as the database to submit to
 * `--genbank`: 
     * `genbank` is specified as the database to submit to
 * `--submission_wait_time`: 
-    * This parameter is optional. Running the pipeline with default parameters will trigger a wait time equal to # of samples * 180 seconds. This default parameter can be overridden by supplying an integer value to the `submission_wait_time` parameter.
+    * The submission_wait_time paramter is modified
 
 :exclamation: **Pre-requisite to submit to GenBank**: In order to submit to GenBank, the program `table2asn` must be executable in your local environment. Copy the program [table2asn](https://www.ncbi.nlm.nih.gov/genbank/table2asn/) to you tostadas/bin directory by running the following lines of code: 
 
