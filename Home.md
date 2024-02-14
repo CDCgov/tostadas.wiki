@@ -2,7 +2,7 @@
  TOSTADAS is designed to fulfill common sequence submission use cases. The tool runs three sub-processes: 
 1. Metadata Validation – This workflow checks if metadata conforms to NCBI standards and matches the input .fasta file(s)
 2. Gene Annotation – This workflow runs gene annotation on fasta-formatted genomes using one of three annotation methods: RepeatMasker and Liftoff, VADR or BAKTA
-3. Submission – This workflow generates the necessary files and information for submission to NCBI and optionally and optionally submit to NCBI. 
+3. Submission – This workflow generates the necessary files and information for submission to NCBI and optionally submit to NCBI. 
 
 TOSTADAS is flexible, allowing you to choose which portions of the pipeline to run and which to skip. For example, you can submit .fastq files and metadata without performing gene annotation.   
 
