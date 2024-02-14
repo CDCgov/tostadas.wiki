@@ -8,7 +8,7 @@ This is the default directory set in ``` nextflow.config```  for the provided te
 
 #### (2) Change the ```submission_config``` parameter within ```test_params.config``` or ```nextflow.config``` (if running with your own data) to the location of your personal submission config file. Note that we provide a virus and bacterial test config depending on the use case.
 
-:exclamation: You must have your personal submission configuration file set up before running the default parameters for the pipeline and/or if you plan on using sample submission at all. More information on setting this up can be found here: [More Information on Submission](https://github.com/CDCgov/tostadas/wiki/4.-Profile-Options-&-Input-Files#45-more-information-on-submission)
+:exclamation: You must have your personal submission configuration file set up before running the default parameters for the pipeline and/or if you plan on using sample submission at all. More information on running the submission sub-workflow can be found here: [More Information on Submission](https://github.com/CDCgov/tostadas/wiki/Profile-Options-&-Input-Files#running-submission-only)
 
 
 ### Pipeline Execution Examples 
@@ -16,7 +16,7 @@ This is the default directory set in ``` nextflow.config```  for the provided te
 We describe a few use-cases of the pipeline below. For more information on input parameters, refer to the documentation found in the following pages: 
 
 * [Profile Options and Input Files](https://github.com/CDCgov/tostadas/wiki/Profile-Options-&-Input-Files) 
-* [Parameters](https://github.com/CDCgov/tostadas/wiki/7.-Parameters)
+* [Parameters](https://github.com/CDCgov/tostadas/wiki/Parameters)
 
 :exclamation: Note: For all use cases, the paths to the *required files* should be specified in the nextflow.config file or the params.yaml file. 
 
