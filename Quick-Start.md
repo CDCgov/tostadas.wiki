@@ -29,7 +29,9 @@ nextflow run main.nf -profile <singularity/docker/conda> --virus
 ``` 
 * `-profile`: 
     * This parameter is required to specify the run-time environment (singularity, docker or conda). Conda implementation is less stable, singularity or docker is recommended. 
-    * Optionally, you may specify `test` as an additional argument to this parameter. If `test` is not provided as an option, the pipeline will run using the configurations found in the nextflow.config file. Example: 
+    * Optionally, you may specify `test` as an additional argument to this parameter. If `test` is not provided as an option, the pipeline will run using the configurations found in the nextflow.config file. 
+
+Example: 
 
 ```{bash}
 nextflow run main.nf -profile singularity,test --virus
