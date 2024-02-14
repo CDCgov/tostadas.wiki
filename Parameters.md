@@ -77,7 +77,7 @@ When changing these parameters pay attention to the required inputs and make sur
 | --vadr_output_dir  | File path to vadr specific sub-workflow outputs      |        Yes (folder name as string)      |
 | --vadr_models_dir  | File path to models for MPXV used by VADR annotation      |        Yes (folder name as string)      |
 
-### 7.9 Bakta
+### BAKTA
 | Param                       | Description                                             | Input Required   |
 |-----------------------------|---------------------------------------------------------|------------------|
 | --bakta_db_path  | Path to Bakta database if user is supplying database    |        No (path to database)      |
