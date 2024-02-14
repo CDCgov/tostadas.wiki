@@ -1,5 +1,9 @@
 ## Environment Setup 
 
+#### Dependencies: 
+* Nextflow - v. $\geqslant$ 21.01.03
+* Compute environment (docker, singularity or conda) 
+
 :exclamation: Note: If you are a CDC user, please follow the set-up instructions found on this page: [CDC User Guide](https://github.com/CDCgov/tostadas/wiki/CDC-User-Guide)
 
 #### (1) Clone the repository to your local machine:  
@@ -8,7 +12,7 @@ git clone https://github.com/CDCgov/tostadas.git
 ```
 :exclamation: Note: If you have mamba or nextflow installed in your local environment, you may skip steps 2, 3 (mamba installation) and 6 (nextflow installation) accordingly. 
 
-#### (2) Install Mamba:
+#### (2) Install mamba:
 ```bash
 curl -L -O https://github.com/conda-forge/miniforge/releases/latest/download/Mambaforge-$(uname)-$(uname -m).sh
 bash Mambaforge-$(uname)-$(uname -m).sh -b -p $HOME/mambaforge
@@ -51,7 +55,7 @@ mamba install -c bioconda nextflow
 
 #### (7) Ensure Nextflow was installed successfully by running ```nextflow -v```
 
-Expected Output:
+Expected output:
 ```
 nextflow version <CURRENT VERSION>
 ```
