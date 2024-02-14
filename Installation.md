@@ -1,7 +1,7 @@
 ## Environment Setup 
 
 #### Dependencies: 
-* Nextflow - v. $\geqslant$ 21.01.03
+* Nextflow v. $\geqslant$ 21.01.03
 * Compute environment (docker, singularity or conda) 
 
 :exclamation: Note: If you are a CDC user, please follow the set-up instructions found on this page: [CDC User Guide](https://github.com/CDCgov/tostadas/wiki/CDC-User-Guide)
