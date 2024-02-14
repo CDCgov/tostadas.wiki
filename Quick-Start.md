@@ -42,7 +42,7 @@ nextflow run main.nf -profile singularity,test --virus
 #### Providing additional parameters through the command line:
 Parameters can be overridden during runtime by providing various flags to the nextflow command. 
 
-**Example: Modifying the Submission Wait Time**
+**Example: Modifying the submission wait time**
 
 By default, the default parameters will trigger a wait time equal to # of samples * 180 seconds. This default can be overridden by running the following command instead:
 
@@ -85,13 +85,13 @@ mv linux64.table2asn table2asn
 
 Required files: fasta files, metadata file, a reference database
 
-(A) Download BAKTA Database
+(A) Download BAKTA database
 
 ```{bash}
 nextflow run main.nf -profile <singularity/docker/conda> --bacteria --genbank --sra --submission_wait_time 5 --download_bakta_db true --bakta_db_type <light/full>
 ```
 
-(B) Provide path to existing BAKTA Database
+(B) Provide path to existing BAKTA database
 
 ```{bash}
 nextflow run main.nf -profile <singularity/docker/conda> --bacteria --genbank --sra --submission_wait_time 5 --bakta_db_path <path/to/bakta/db>
@@ -107,7 +107,7 @@ Breakdown:
 * `--bakta_db_path /path/to/bakta/db`: 
     * The path to the BAKTA database is defined 
 
-#### Use Case 2: Running Submission only without Annotation (Raw Files)
+#### Use Case 2: Running Submission only without Annotation 
 Notes: you can only submit raw files to SRA, not to Genbank.   
 
 **1. Submit fastqs to SRA**
