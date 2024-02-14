@@ -12,7 +12,7 @@ This section walks through the available parameters to customize your workflow.
 | ref_gff     | .gff      | Reference GFF3 file to use for the  liftoff_submission branch of  the pipeline            | 
 | submission_config| .yaml    | configuration file for submitting to NCBI, sample versions can be found in repo       |
 
-#### (B) Running SRA Submission Only: 
+#### (B) Running SRA Submission only: 
 | Input files | File type | Description                                                                               |
 |-------------|-----------|-------------------------------------------------------------------------------------------|
 | fastq       | .fastq    | Single sample fastq sequence file(s)                                         |
@@ -61,7 +61,7 @@ You will want to define whether to run the full pipeline with submission or with
 nextflow run main.nf -profile <singularity/docker/conda> --virus --genbank --sra --submission_wait_time 5
 ```
 
-### Running Submission Only:
+### Running Submission only:
 You will want to define whether to run the full pipeline with submission or without submission using the `--submission` and `--annotation` flags. By default, the pipeline will run both sub-workflows. To only run the submission sub-workflow, specify `--annotation false` 
 By default the pipeline will submit to GenBank and SRA. If you want to submit to only SRA, specify `--genbank false --sra`. 
 
