@@ -19,6 +19,10 @@ This section walks through the available parameters to customize your workflow.
 | metadata    | .xlsx     | Multi-sample metadata matching metadata spreadsheets provided in input_files              |
 | submission_config| .yaml    | configuration file for submitting to NCBI, sample versions can be found in repo       |
 
+❗ This pipeline has been tested with paired-end sequence data. 
+
+Example metadata file [Link](https://github.com/CDCgov/tostadas/blob/bb47dce749eada90f3c879a3e373a2e27c36eca4/assets/sample_metadata/MPXV_metadata_Sample_Run_1.xlsx) 
+
 ### Customizing Parameters:
 
 Parameters can be customized from the command line or by modifying one of the following configuration files: standard.json, standard.yml or nextflow.config. 
