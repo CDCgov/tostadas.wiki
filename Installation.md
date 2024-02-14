@@ -55,7 +55,7 @@ Expected Output:
 ```
 nextflow version <CURRENT VERSION>
 ```
-The exact version of Nextflow returned will differ from installation to installation.  It is important that the command execute successfully, and a version number is returned.
+The exact version of Nextflow returned will differ from installation to installation.  It is important that the command executes successfully, and a version number is returned.
 
 #### (8) Run one of the following nextflow commands to execute the scripts with default parameters and the local run environment: 
 
