@@ -40,7 +40,7 @@ nextflow run main.nf -profile singularity,test --virus
 #### Providing additional parameters through the command line:
 Parameters can be overridden during runtime by providing various flags to the nextflow command. 
 
-**1. Modifying the Submission Wait Time**
+**Example: Modifying the Submission Wait Time**
 
 By default, the default parameters will trigger a wait time equal to # of samples * 180 seconds. This default can be overridden by running the following command instead:
 
