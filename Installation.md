@@ -9,8 +9,9 @@
 #### (1) Clone the repository to your local machine:  
 ```bash
 git clone https://github.com/CDCgov/tostadas.git
+cd tostadas
 ```
-:exclamation: Note: If you have mamba or nextflow installed in your local environment, you may skip steps 2, 3 (mamba installation) and 6 (nextflow installation) accordingly. 
+:exclamation: Note: If you have mamba or nextflow installed in your local environment, you may skip steps 2, 3 (mamba installation) and 6 (nextflow installation) accordingly. If you are using docker, skip steps 2 & 3 (mamba installation)
 
 #### (2) Install mamba:
 ```bash
