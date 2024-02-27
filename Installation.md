@@ -64,7 +64,7 @@ The exact version of Nextflow returned will differ from installation to installa
 #### (8) Update the default submissions config file with your NCBI username and password, and run one of the following nextflow commands to execute the scripts with default parameters and the local run environment: 
 
 ```bash
-# update this config file (you don't have to use `vim`)
+# update this config file (you don't have to use vim)
 vim bin/config_files/default_config.yaml
 # for virus reads
 nextflow run main.nf -profile test,<singularity/docker/conda> --virus
