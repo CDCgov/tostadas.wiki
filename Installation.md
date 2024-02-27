@@ -61,9 +61,11 @@ nextflow version <CURRENT VERSION>
 ```
 The exact version of Nextflow returned will differ from installation to installation.  It is important that the command executes successfully, and a version number is returned.
 
-#### (8) Run one of the following nextflow commands to execute the scripts with default parameters and the local run environment: 
+#### (8) Update the default submissions config file with your NCBI username and password, and run one of the following nextflow commands to execute the scripts with default parameters and the local run environment: 
 
 ```bash
+# update this config file (you don't have to use `vim`)
+vim bin/config_files/default_config.yaml
 # for virus reads
 nextflow run main.nf -profile test,<singularity/docker/conda> --virus
 # for bacterial reads
