@@ -1,7 +1,10 @@
 ## Environment Setup 
 
-#### (1) Clone the repository: 
-Clone the tostadas repository to your working environment by following the instructions found here: [cdc_configs_access](https://github.com/CDCgov/tostadas/blob/master/docs/cdc_configs_access.md)
+#### (1) Clone the repository to your local machine:  
+```bash
+git clone https://github.com/CDCgov/tostadas.git
+cd tostadas
+``` 
 
 #### (2) Load the Nextflow module: 
 Initialize the nextflow module by running the following command: 
