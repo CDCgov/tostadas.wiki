@@ -11,7 +11,7 @@
 git clone https://github.com/CDCgov/tostadas.git
 cd tostadas
 ```
-:exclamation: Note: If you have mamba or you are using docker, skip steps 2 & 3 (mamba installation). 
+:exclamation: Note: If you have mamba or you are using docker, skip steps 2 & 3 (mamba installation).   
 :exclamation: Note: If you have nextflow installed in your local environment, skip step 6 (nextflow installation).
 
 #### (2) Install mamba:
