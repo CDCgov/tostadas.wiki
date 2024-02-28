@@ -1,12 +1,16 @@
 ## Overview
- TOSTADAS is designed to fulfill common sequence submission use cases. The tool runs three sub-processes: 
-1. Metadata Validation – This workflow checks if metadata conforms to NCBI standards and matches the input .fasta file(s)
-2. Gene Annotation – This workflow runs gene annotation on fasta-formatted genomes using one of three annotation methods: RepeatMasker and Liftoff, VADR or BAKTA
-3. Submission – This workflow generates the necessary files and information for submission to NCBI and optionally submit to NCBI. 
+  **T O S T A D A S**  
+**T**oolkit for **O**pen **S**equence **T**riage, **A**nnotation, and **DA**tabase **S**ubmission  
+  
+A portable, open-source pipeline designed to streamline submission of pathogen genomic data to public repositories.  Reducing barriers to timely data submission increases the value of public repositories for both public health decision making and scientific research. TOSTADAS facilitates routine sequence submission by standardizing:  
+
+1. Metadata Validation – confirm metadata meet NCBI standards and match provided sequence file(s).  
+2. Genome Annotation – gene calling and feature annotation of assembled genomes using a selected algorithm: RepeatMasker and Liftoff (viral), VADR (viral), or BAKTA (bacterial).  
+3. File submission – prepare necessary submission files and optional upload to NCBI via ftp.  
 
 TOSTADAS is flexible, allowing you to choose which portions of the pipeline to run and which to skip. For example, you can submit .fastq files and metadata without performing gene annotation.   
 
- The current distribution has been tested with Pox virus sequences as well as some bacteria. Ongoing development aims to make the pipeline pathogen agnostic.
+ The current distribution has been tested with Poxvirus sequences as well as some bacteria. Ongoing development aims to make the pipeline pathogen agnostic.
 
 ## Pipeline Summary
 
