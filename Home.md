@@ -17,14 +17,14 @@ Verifies that user provided metadata conforms to NCBI standards and match the se
 
 ### [2] Gene Annotation
 Optional gene calling and feature annotation of assembled genomes (FASTA) using one of the following:
-1. RepeatMasker and Liftoff (viral)
+1. RepeatMasker + Liftoff (viral)
     * Optimized for variola genomes, this workflow combines [RepeatMasker](https://www.repeatmasker.org/) for annotating repeat motifs and [Liftoff](https://github.com/agshumate/Liftoff) to annotate functional regions. Execution requires a reference genome (FASTA) and feature list (GFF3) definition.  Modifications likely necessary for use with other pathogens.
 
 2. VADR (viral)
-    * Annotates genomes using a set of homologous reference models. TOSTADAS comes packaged with support for [monkeypox (mpxv) annotation] (https://github.com/CDCgov/tostadas/tree/master/vadr_files/mpxv-models) and a full list of supported pathogens is available from [VADR GitHub Repository] (https://github.com/ncbi/vadr).
+    * Annotates genomes using a set of homologous reference models. TOSTADAS comes packaged with support for [monkeypox virus](https://github.com/CDCgov/tostadas/tree/master/vadr_files/mpxv-models) and a full list of supported pathogens is available from [VADR GitHub Repository](https://github.com/ncbi/vadr).
 
 3. Bakta (bacterial)
-    * Annotates bacterial genomes and plasmids using [Bakta](https://github.com/CDCgov/tostadas/tree/master#gene-annotation). Execution requires a reference database, such as (found [here](https://zenodo.org/records/7669534)). 
+    * Annotates bacterial genomes and plasmids using [Bakta](https://github.com/CDCgov/tostadas/tree/master#gene-annotation). Execution requires a reference database ([found here](https://zenodo.org/records/7669534)), which can be downloaded at runtime. 
 
 All annotation options produce a general feature format file (GFF) and NCBI feature table (TBL) compatible with downstream NCBI submission requirements.
 
