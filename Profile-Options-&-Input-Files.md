@@ -23,12 +23,13 @@ All annotation workflows require single sample fasta input files.  Input fasta f
 | metadata    | .xlsx     | Multi-sample metadata matching metadata spreadsheets provided in input_files              |
 | submission_config| .yaml    | configuration file for submitting to NCBI, sample versions can be found in repo       |
 
-#### Submitting to GenBank
-The files required for GenBank submission will be stored in the `test_output/submission_outputs/<sample_name>/submission_files/GENBANK/` directory. You can find information on how to submit these files to NCBI [here.](https://submit.ncbi.nlm.nih.gov/)
 
-❗ Note: pipeline has been tested with paired-end sequence data. 
+❗ Note: The pipeline has been tested with paired-end sequence data. 
 
 Example metadata file [Link](https://github.com/CDCgov/tostadas/blob/bb47dce749eada90f3c879a3e373a2e27c36eca4/assets/sample_metadata/MPXV_metadata_Sample_Run_1.xlsx) 
+
+#### Submitting to GenBank
+The files required for GenBank submission will be stored in the `test_output/submission_outputs/<sample_name>/submission_files/GENBANK/` directory. You can find information on how to submit these files to NCBI [here.](https://submit.ncbi.nlm.nih.gov/)
 
 ### Customizing Parameters:
 
