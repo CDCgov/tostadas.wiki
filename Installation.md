@@ -51,13 +51,7 @@ nextflow version <CURRENT VERSION>
 ```
 The exact version of Nextflow returned will differ from installation to installation.  It is important that the command executes successfully, and a version number is returned.
 
-### 5. Test your installation by running the following nextflow commands on test data
-```
-nextflow run main.nf -profile test,<singularity|docker|conda> --virus
-```
-The pipeline outputs appear in `tostadas/test_output`
-
-### 6. Update the default submissions config file with your NCBI username and password, and run one of the following nextflow commands to execute the scripts with default parameters and the local run environment: 
+### 5. Update the default submissions config file with your NCBI username and password, and run the following nextflow command to execute the scripts with default parameters and the local run environment: 
 
 ```bash
 # update this config file (you don't have to use vim)
