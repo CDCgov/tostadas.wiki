@@ -21,9 +21,9 @@ We describe a few use-cases of the pipeline below. For more information on input
 ### Basic Usage:
 Before we dive into the more complex use-cases of the pipeline, let's look at the most basic way the pipeline can be run:
 ```
-nextflow run main.nf -profile <singularity|docker|conda><,test(optional)> --<virus|bacteria>
+nextflow run main.nf -profile <test(optional)>,<singularity|docker|conda> --<virus|bacteria>
 ```
-* `-profile <singularity|docker|conda><,test(optional)>`
+* `-profile <test(optional)>,<singularity|docker|conda>`
     * Specify the run-time environment (singularity, docker or conda). The conda implementation is less stable so using singularity or docker is recommended if available on your system.
     * You may specify the optional `-profile` argument `test` to force the pipeline to ignore the custom configuration found in your `nextflow.config` file and instead run using a pre-configured test data set and configuration. 
 * `--<virus|bacteria>`:
@@ -33,11 +33,11 @@ nextflow run main.nf -profile <singularity|docker|conda><,test(optional)> --<vir
 
 Example:
 ```
-nextflow run main.nf -profile singularity,test --–virus
+nextflow run main.nf -profile test,singularity --–virus
 ```
 **Breakdown:**
 
-* `-profile singularity,test`
+* `-profile test,singularity`
     * Set compute environment to singularity
     * Run with `test` configuration
 * `--virus`
@@ -49,16 +49,16 @@ Any parameter defined in nexflow.config can be overridden at runtime by providin
  
 **Example: Modifying the output directory** 
 
-By default, the pipeline will create and store pipeline outputs in the `tostadas/test_output` directory. You can modify the location output files are stored by adding the `--output_dir` flag to the command line and providing the new path as a string.
+By default, the pipeline will create and store pipeline outputs in the `test_output` directory. You can modify the location output files are stored by adding the `--output_dir` flag to the command line and providing the new path as a string.
 ```
-nextflow run main.nf -profile singularity,test –-virus --output_dir </path/to/output/dir>
+nextflow run main.nf -profile test,singularity –-virus --output_dir </path/to/output/dir>
 ```
  
 ### Running Annotation and Submission
 
 **1. Annotate viral assemblies and submit them to GenBank and SRA**
 
-Database targets are specified at run time.  You can specify more than one target by adding additional arguments to the command line.
+Database targets are specified at run time. You can specify more than one target by adding additional arguments to the command line.
 ```
 nextflow run main.nf -profile singularity --virus –annotation –submission --genbank –sra  --meta_path </path/to/meta_data/file> –-fastq_path </path/to/fastq/file/directory> --fasta_path </path/to/fasta/file/directory>
 ```
