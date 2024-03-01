@@ -2,6 +2,8 @@ This section walks through the available parameters to customize your workflow.
 
 ### Input Files Required: 
 
+❗ Note: Currently, the pipeline does not accept input files containing period marks `.` in their naming convention. 
+
 #### (A) Running Annotation and Submission to GenBank and SRA:
 | Input files | File type | Description                                                                               |
 |-------------|-----------|-------------------------------------------------------------------------------------------|
