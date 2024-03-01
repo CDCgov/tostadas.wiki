@@ -27,8 +27,6 @@ nextflow version <CURRENT VERSION>
 vim bin/config_files/default_config.yaml
 # for virus reads
 nextflow run main.nf -profile test,<singularity/docker/conda> --virus
-# for bacterial reads
-nextflow run main.nf -profile test,<singularity/docker/conda> --bacteria 
 ```
 
 The outputs of the pipeline will appear in the ```test_output``` folder within the project directory. You can specify an output directory in the config file or by supplying a path to the ```--output_dir``` flag in your ```nextflow run``` command.
