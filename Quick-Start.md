@@ -78,6 +78,7 @@ Breakdown:
 * `--fasta_path`
     * Provide path to directory containing your fasta files 
 * `--fastq_path`
+    * Provide path to directory containing your fastq files 
 * `--meta_path`
     * Provide path to your meta-data file
 
