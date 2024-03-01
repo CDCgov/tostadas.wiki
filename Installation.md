@@ -25,12 +25,10 @@ export PATH="$HOME/mambaforge/bin:$PATH"
 ```
 ### 3. Create and activate a conda environment
 
- **3a. Create an empty conda environment**
+ **3a. Create an empty conda environment to install Nextflow into**
 ```
 conda create --name tostadas
 ```
-This conda environment will be used to install Nextflow.
-
  **3b. Activate the environment**
 ```
 conda activate tostadas
