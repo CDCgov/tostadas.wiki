@@ -14,12 +14,17 @@ This section walks through the available parameters to customize your workflow.
 | ref_gff     | .gff      | Reference GFF3 file to use for the  liftoff_submission branch of  the pipeline            | 
 | submission_config| .yaml    | configuration file for submitting to NCBI, sample versions can be found in repo       |
 
+All annotation workflows require single sample fasta input files.  Input fasta files can contain multiple contigs or chromosomes, but all sequences in the file must come from the same specimen. 
+
 #### (B) Running SRA Submission only: 
 | Input files | File type | Description                                                                               |
 |-------------|-----------|-------------------------------------------------------------------------------------------|
 | fastq       | .fastq    | Single sample fastq sequence file(s)                                         |
 | metadata    | .xlsx     | Multi-sample metadata matching metadata spreadsheets provided in input_files              |
 | submission_config| .yaml    | configuration file for submitting to NCBI, sample versions can be found in repo       |
+
+#### Submitting to GenBank
+The files required for GenBank submission will be stored in the `test_output/submission_outputs/<sample_name>/submission_files/GENBANK/` directory. You can find information on how to submit these files to NCBI [here.](https://submit.ncbi.nlm.nih.gov/)
 
 ❗ Note: pipeline has been tested with paired-end sequence data. 
 
