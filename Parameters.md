@@ -24,6 +24,7 @@ When changing these parameters pay attention to the required inputs and make sur
 | Param                    | Description                                             | Input Required   |
 |--------------------------|---------------------------------------------------------|------------------|
 | --submission           | Toggle for running submission                            | Yes (true/false as bool) |
+| --annotation           | Toggle for running annotation                            | Yes (true/false as bool) |
 | --cleanup                  | Toggle for running cleanup subworkflows                 | Yes (true/false as bool) |
 
 ### Cleanup Subworkflow
@@ -98,6 +99,8 @@ When changing these parameters pay attention to the required inputs and make sur
 ### Sample Submission
 | Param                    | Description                                             | Input Required   |
 |--------------------------|---------------------------------------------------------|------------------|
+| --genbank | Submit to GenBank | Yes (true/false as bool)          |
+| --sra | Submit to SRA | Yes (true/false as bool)          |
 | --submission_output_dir | Either name or relative/absolute path for the outputs from submission | Yes (name or path as string) |
 | --submission_prod_or_test | Whether to submit samples for test or actual production | Yes (prod or test as string) |
 | --submission_config      | Configuration file for submission to public repos       |        Yes (path as string)      |
