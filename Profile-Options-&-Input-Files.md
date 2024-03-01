@@ -19,7 +19,7 @@ This section walks through the available parameters to customize your workflow.
 | metadata    | .xlsx     | Multi-sample metadata matching metadata spreadsheets provided in input_files              |
 | submission_config| .yaml    | configuration file for submitting to NCBI, sample versions can be found in repo       |
 
-❗ This pipeline has been tested with paired-end sequence data. 
+❗ Note: pipeline has been tested with paired-end sequence data. 
 
 Example metadata file [Link](https://github.com/CDCgov/tostadas/blob/bb47dce749eada90f3c879a3e373a2e27c36eca4/assets/sample_metadata/MPXV_metadata_Sample_Run_1.xlsx) 
 
@@ -39,7 +39,7 @@ The complete list of parameters and the types of input that they require can be 
 
 #### 2. Customizing parameters by modifying the standard.json or standard.yml files: 
 
-Default parameters can be overridden by making changes to either the standard.yml or standard.json files located in the ./params directory. To modify the run with the updated parameters, use the `-params-file` runtime parameter and specify which file contains the updated parameters. 
+Default parameters can be overridden by making changes to either the `standard.yml` or `standard.json` files located in the `./params` directory. To modify the run with the updated parameters, use the `--params-file` runtime parameter and specify which file contains the updated parameters. 
 
 Example: 
 ```bash
