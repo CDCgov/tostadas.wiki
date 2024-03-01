@@ -108,7 +108,7 @@ Breakdown:
 
 ❗ Note: you can only submit raw files to SRA, not to Genbank.
 
-**1.Submit fastqs to SRA**
+**1. Submit fastqs to SRA**
 ```
 nextflow run main.nf -profile <singularity|docker|conda> --<virus|bacteria> --annotation false --–sra –submission --meta_path </path/to/meta_data/file> –-fastq_path </path/to/fastq/file/directory>
 ```
