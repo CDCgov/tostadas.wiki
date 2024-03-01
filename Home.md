@@ -12,10 +12,10 @@ The current release is tested with sequence data from Poxviruses and select bact
 
 ## Pipeline Summary
 
-### [1] Metadata Validation
+### 1) Metadata Validation
 Verifies that user-provided metadata conforms to NCBI standards and match the sequence data file(s), all of which are organized in an Excel spreadsheet. By default, TOSTADAS uses a set of metadata fields appropriate for most pathogen genomic data submissions, but can be configured to accommodate custom metadata fields specific to any use case. A full guide to using custom metadata fields can be found here: [Custom Metadata Guide](https://github.com/CDCgov/tostadas/blob/457242fb15973f69cb3578367317a8b5e7c619f7/docs/custom_metadata_guide.md)
 
-### [2] Gene Annotation
+### 2) Gene Annotation
 Optional gene calling and feature annotation of assembled genomes (FASTA) using one of the following:
 1. RepeatMasker + Liftoff (viral)
     * Optimized for variola and mpox genomes, this workflow combines [RepeatMasker](https://www.repeatmasker.org/) for annotating repeat motifs and [Liftoff](https://github.com/agshumate/Liftoff) to annotate functional regions. Execution requires a reference genome (FASTA) and feature list (GFF3) definition. Modifications likely necessary for use with other pathogens.
@@ -28,5 +28,5 @@ Optional gene calling and feature annotation of assembled genomes (FASTA) using 
 
 All annotation options produce a general feature format file (GFF) and NCBI feature table (TBL) compatible with downstream NCBI submission requirements.
 
-### [3] Submission 
+### 3) Submission 
 Prepare necessary submission files for BioSample, SRA, and/or GenBank depending on the provided inputs and perform optional upload to NCBI via ftp. This workflow was adapted from the [SeqSender](https://github.com/CDCgov/seqsender) public database submission pipeline.
