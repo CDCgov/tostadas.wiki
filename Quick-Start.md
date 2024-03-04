@@ -60,7 +60,7 @@ nextflow run main.nf -profile test,singularity –-virus --output_dir </path/to/
 
 Database targets are specified at run time. You can specify more than one target by adding additional arguments to the command line.
 ```
-nextflow run main.nf -profile singularity --virus –annotation –submission --genbank –sra  --meta_path </path/to/meta_data/file> –-fastq_path </path/to/fastq/file/directory> --fasta_path </path/to/fasta/file/directory>
+nextflow run main.nf -profile singularity --virus --annotation --submission --genbank --sra --meta_path </path/to/meta_data/file> –-fastq_path </path/to/fastq/file/directory> --fasta_path </path/to/fasta/file/directory>
 ```
 Breakdown:
 * `-profile singularity`
@@ -92,7 +92,7 @@ nextflow run main.nf -profile singularity --bacteria --genbank --sra --download_
 ```
 **(B) Provide path to existing Bakta database**
 ```
-nextflow run main.nf -profile singularity –bacteria ––annotation --–submission --–genbank --–sra --–bakta_db_path <path/to/bakta/db> --meta_path </path/to/meta_data/file> –fastq_path </path/to/fastq/file/directory> --fasta_path </path/to/fasta/file/directory>
+nextflow run main.nf -profile singularity –bacteria ––annotation --–submission -–genbank --sra --bakta_db_path <path/to/bakta/db> --meta_path </path/to/meta_data/file> --fastq_path </path/to/fastq/file/directory> --fasta_path </path/to/fasta/file/directory>
 ```
 Breakdown:
 * `--bacteria`
@@ -110,7 +110,7 @@ Breakdown:
 
 **1. Submit fastqs to SRA**
 ```
-nextflow run main.nf -profile <singularity|docker|conda> --<virus|bacteria> --annotation false --–sra –submission --meta_path </path/to/meta_data/file> –-fastq_path </path/to/fastq/file/directory>
+nextflow run main.nf -profile <singularity|docker|conda> --<virus|bacteria> --annotation false --sra –submission --meta_path </path/to/meta_data/file> --fastq_path </path/to/fastq/file/directory>
 ```
 * `--annotation false`
     * Disable annotation
