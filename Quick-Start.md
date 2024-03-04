@@ -33,7 +33,7 @@ nextflow run main.nf -profile <test(optional)>,<singularity|docker|conda> --<vir
 
 Example:
 ```
-nextflow run main.nf -profile test,singularity --–virus
+nextflow run main.nf -profile test,singularity --virus
 ```
 **Breakdown:**
 
