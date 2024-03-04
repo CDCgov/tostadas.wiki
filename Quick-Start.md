@@ -92,7 +92,7 @@ nextflow run main.nf -profile singularity --bacteria --genbank --sra --download_
 ```
 **(B) Provide path to existing Bakta database**
 ```
-nextflow run main.nf -profile singularity –bacteria ––annotation --–submission -–genbank --sra --bakta_db_path <path/to/bakta/db> --meta_path </path/to/meta_data/file> --fastq_path </path/to/fastq/file/directory> --fasta_path </path/to/fasta/file/directory>
+nextflow run main.nf -profile singularity –-bacteria ––annotation --submission -–genbank --sra --bakta_db_path <path/to/bakta/db> --meta_path </path/to/meta_data/file> --fastq_path </path/to/fastq/file/directory> --fasta_path </path/to/fasta/file/directory>
 ```
 Breakdown:
 * `--bacteria`
