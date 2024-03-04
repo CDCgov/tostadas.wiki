@@ -110,7 +110,7 @@ Breakdown:
 
 **1. Submit fastqs to SRA**
 ```
-nextflow run main.nf -profile <singularity|docker|conda> --<virus|bacteria> --annotation false --sra –submission --meta_path </path/to/meta_data/file> --fastq_path </path/to/fastq/file/directory>
+nextflow run main.nf -profile singularity --virus --annotation false --sra –submission --meta_path </path/to/meta_data/file> --fastq_path </path/to/fastq/file/directory>
 ```
 * `--annotation false`
     * Disable annotation
