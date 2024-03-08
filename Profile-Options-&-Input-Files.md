@@ -12,7 +12,7 @@ This section walks through the available parameters to customize your workflow.
 | metadata    | .xlsx     | Multi-sample metadata matching metadata spreadsheets provided in input_files              |
 | ref_fasta   | .fasta    | Reference genome to use for the  liftoff_submission branch of the pipeline                |
 | ref_gff     | .gff      | Reference GFF3 file to use for the  liftoff_submission branch of  the pipeline            | 
-| submission_config| .yaml    | configuration file for submitting to NCBI, sample versions can be found in repo       |
+| submission_config| .yaml    | Configuration file for submitting to NCBI, sample versions can be found in repo       |
 
 All annotation workflows require single sample fasta input files.  Input fasta files can contain multiple contigs or chromosomes, but all sequences in the file must come from the same specimen. 
 
@@ -21,7 +21,7 @@ All annotation workflows require single sample fasta input files.  Input fasta f
 |-------------|-----------|-------------------------------------------------------------------------------------------|
 | fastq       | .fastq    | Single sample fastq sequence file(s)                                         |
 | metadata    | .xlsx     | Multi-sample metadata matching metadata spreadsheets provided in input_files              |
-| submission_config| .yaml    | configuration file for submitting to NCBI, sample versions can be found in repo       |
+| submission_config| .yaml    | Configuration file for submitting to NCBI, sample versions can be found in repo       |
 
 
 ❗ Note: The pipeline has been tested with paired-end sequence data. 
