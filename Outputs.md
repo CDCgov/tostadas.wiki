@@ -1,5 +1,3 @@
-The following section walks through the outputs from the pipeline.
-
 ### Pipeline Overview:
 The workflow will generate outputs in the following order:
 
