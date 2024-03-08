@@ -16,9 +16,9 @@ When changing these parameters pay attention to the required inputs and make sur
 ### Run Environment
 | Param                    | Description                                             | Input Required   |
 |--------------------------|---------------------------------------------------------|------------------|
-| --scicomp           | Flag for whether running on Scicomp or not                            | Yes (true/false as bool) |
 | --docker_container           | Name of the Docker container                            | Yes, if running with docker profile (name as string) |
 | --docker_container_vadr           | Name of the Docker container to run VADR annotation                            | Yes, if running with docker profile (name as string) |
+| --scicomp           | Flag for whether running on Scicomp or not                            | Yes (true/false as bool) |
 
 ### General Subworkflow
 | Param                    | Description                                             | Input Required   |
