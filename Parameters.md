@@ -58,7 +58,7 @@ When changing these parameters pay attention to the required inputs and make sur
 | --lift_print_help_exit      |  Print help and exit the program                        |  Yes (true/false as bool) |
 | --lift_parallel_processes   |  # of parallel processes to use for liftoff             |      Yes (Integer)       |
 | --lift_delete_temp_files    |  Deletes the temporary files after finishing transfer   |        Yes (true/false as string)       |
-| --lift_child_feature_align_threshold  | Only if its child features usually exons/CDS align with sequence identity â‰¥S   |  Designate a feature mapped |
+| --lift_child_feature_align_threshold  | Map only if its child features align with sequence identity > this value  |  Yes (Integer) |
 | --lift_unmapped_feature_file_name  | Name of unmapped features file name             |        Yes (path as string)      |
 | --lift_copy_threshold       |Minimum sequence identity in exons/CDS for which a gene is considered a copy; must be greater than -s; default is 1.0|     Yes (float)      |
 |--lift_distance_scaling_factor | Distance scaling factor; by default D =2.0            |      Yes (float)       |
