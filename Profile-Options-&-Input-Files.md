@@ -8,7 +8,7 @@ This section walks through the available parameters to customize your workflow.
 | Input files | File type | Description                                                                               |
 |-------------|-----------|-------------------------------------------------------------------------------------------|
 | fasta       | .fasta    | Single sample fasta sequence file(s)                                         |
-| fastq       | .fastq    | Single sample fastq sequence file(s)                                         |
+| fastq       | .fastq(.gz)    | Single sample .fastq(.gz) sequence file(s)                                         |
 | metadata    | .xlsx     | Multi-sample metadata matching metadata spreadsheets provided in input_files              |
 | ref_fasta   | .fasta    | Reference genome to use for the  liftoff_submission branch of the pipeline                |
 | ref_gff     | .gff      | Reference GFF3 file to use for the  liftoff_submission branch of  the pipeline            | 
@@ -19,7 +19,7 @@ All annotation workflows require single sample fasta input files.  Input fasta f
 #### (B) Running SRA Submission only: 
 | Input files | File type | Description                                                                               |
 |-------------|-----------|-------------------------------------------------------------------------------------------|
-| fastq       | .fastq    | Single sample fastq sequence file(s)                                         |
+| fastq       | .fastq(.gz)   | Single sample .fastq(.gz) sequence file(s)                                         |
 | metadata    | .xlsx     | Multi-sample metadata matching metadata spreadsheets provided in input_files              |
 | submission_config| .yaml    | Configuration file for submitting to NCBI, sample versions can be found in repo       |
 
