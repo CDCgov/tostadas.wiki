@@ -8,7 +8,6 @@ When changing these parameters pay attention to the required inputs and make sur
 
 | Param                      | Description                                             | Input Required   |
 |----------------------------|---------------------------------------------------------|------------------|
-| --fasta_path               | Path to directory containing single sample fasta files                                      |        Yes (path as string)      |
 | --ref_fasta_path           | Reference Sequence file path                            |        Yes (path as string)      |
 | --meta_path                | Meta-data file path for samples                         |        Yes (path as string)      |
 | --ref_gff_path             | Reference gff file path for annotation                  |        Yes (path as string)      |
