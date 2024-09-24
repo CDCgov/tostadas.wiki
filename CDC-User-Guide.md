@@ -24,7 +24,7 @@ nextflow version <CURRENT VERSION>
 
 ```bash
 # update this config file (you don't have to use vim)
-vim bin/config_files/default_config.yaml
+vim bin/config_files/submission_config.yaml
 # for virus reads
 nextflow run main.nf -profile test,<singularity/docker/conda> --virus
 ```
