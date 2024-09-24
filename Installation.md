@@ -55,7 +55,7 @@ The exact version of Nextflow returned will differ from installation to installa
 # update this config file (you don't have to use vim)
 vim bin/config_files/submission_config.yaml
 # for virus reads
-nextflow run main.nf -profile test,<singularity|docker|conda> --virus
+nextflow run main.nf -profile test,<singularity|docker|conda> --species virus
 ```
 ❗ Note: If you do not update the submission_config.yaml file with your NCBI credentials, you will see the following command error: `Error:530 Login incorrect.`
 
