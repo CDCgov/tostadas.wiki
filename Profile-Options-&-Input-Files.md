@@ -7,11 +7,9 @@ This section walks through the available parameters to customize your workflow.
 #### (A) Running Annotation and Submission to GenBank and SRA:
 | Input files | File type | Description                                                                               |
 |-------------|-----------|-------------------------------------------------------------------------------------------|
-| fasta       | .fasta    | Single sample fasta sequence file(s)                                         |
-| fastq       | .fastq(.gz)    | Single sample .fastq(.gz) sequence file(s)                                         |
-| metadata    | .xlsx     | Multi-sample metadata matching metadata spreadsheets provided in input_files              |
+| metadata    | .xlsx     | Multi-sample metadata for upload to public repositories, example template in repo            |
 | ref_fasta   | .fasta    | Reference genome to use for the  liftoff_submission branch of the pipeline                |
-| ref_gff     | .gff      | Reference GFF3 file to use for the  liftoff_submission branch of  the pipeline            | 
+| ref_gff     | .gff      | Reference GFF3 file to use for the  liftoff_submission branch of the pipeline            | 
 | submission_config| .yaml    | Configuration file for submitting to NCBI, sample versions can be found in repo       |
 
 All annotation workflows require single sample fasta input files.  Input fasta files can contain multiple contigs or chromosomes, but all sequences in the file must come from the same specimen. 
@@ -19,17 +17,16 @@ All annotation workflows require single sample fasta input files.  Input fasta f
 #### (B) Running SRA Submission only: 
 | Input files | File type | Description                                                                               |
 |-------------|-----------|-------------------------------------------------------------------------------------------|
-| fastq       | .fastq(.gz)   | Single sample .fastq(.gz) sequence file(s)                                         |
-| metadata    | .xlsx     | Multi-sample metadata matching metadata spreadsheets provided in input_files              |
+| metadata    | .xlsx     | Multi-sample metadata & fastq paths for upload to public repositories, example template in repo       |
 | submission_config| .yaml    | Configuration file for submitting to NCBI, sample versions can be found in repo       |
 
 
 ❗ Note: The pipeline has been tested with paired-end sequence data. 
 
-Example metadata file [Link](https://github.com/CDCgov/tostadas/blob/bb47dce749eada90f3c879a3e373a2e27c36eca4/assets/sample_metadata/MPXV_metadata_Sample_Run_1.xlsx) 
+Example metadata file [Link](https://github.com/CDCgov/tostadas/blob/dev/assets/sample_metadata/mpxv_test_metadata.xlsx) 
 
 #### Submitting to GenBank
-The files required for GenBank submission will be stored in the `test_output/submission_outputs/<sample_name>/submission_files/GENBANK/` directory. You can find information on how to submit these files to NCBI [here.](https://submit.ncbi.nlm.nih.gov/)
+The files required for GenBank submission will be stored in the `test_output/submission_outputs/<sample_name>/submission_files/genbank/` directory. You can find information on how to submit these files to NCBI [here.](https://submit.ncbi.nlm.nih.gov/)
 
 ### Customizing Parameters:
 
@@ -40,9 +37,9 @@ Parameters can be overridden during runtime by providing various flags to the `n
 
 Example: Modifying the path of the output directory 
 ```bash
-nextflow run main.nf -profile test,singularity --virus --output_dir /path/to/output/dir
+nextflow run main.nf -profile test,singularity --species virus --output_dir /path/to/output/dir
 ```
-Certain parameters such as `-profile` and pathogen type (`--virus`) are required, while others like `--output_dir` can be specified optionally. 
+Certain parameters such as `-profile` and pathogen type (`--species virus`) are required, while others like `--output_dir` can be specified optionally. 
 The complete list of parameters and the types of input that they require can be found in the [Parameters](https://github.com/CDCgov/tostadas/wiki/Parameters) page.
 
 #### 2. Customizing parameters by modifying the standard.json or standard.yml files: 
@@ -51,7 +48,7 @@ Default parameters can be overridden by making changes to either the `standard.y
 
 Example: 
 ```bash
-nextflow run main.nf -profile test,singularity --virus -params-file <standard_params.yml or standard_params.json>
+nextflow run main.nf -profile test,singularity --species virus -params-file <standard_params.yml or standard_params.json>
 ```
 
 #### 3. Customizing parameters by modifying the nextflow.config file: 
@@ -63,10 +60,10 @@ Within the nextflow pipeline the ```-profile``` parameter is required to specify
 Optionally, the `test` option can be specified in the `-profile` parameter. If `test` is not specified, parameters are read from the `nextflow.config` file. The test params should remain the same for testing purposes.
 
 ### Running with Annotation and Submission:
-You will want to define whether to run the full pipeline with submission or without submission using the `--submission` and `--annotation` flags. By default the pipeline will run both sub-workflows and submit to submit to GenBank and SRA. If you want to submit to only SRA, specify `--genbank false --sra`. 
+You will want to define whether to run the full pipeline with submission or without submission using the `--submission` and `--annotation` flags. By default the pipeline will run both sub-workflows and submit to GenBank and SRA. If you want to submit to only SRA, specify `--genbank false --sra`. 
 
 ```{bash}
-nextflow run main.nf -profile <singularity/docker/conda> --virus --genbank --sra --submission_wait_time 5
+nextflow run main.nf -profile <singularity/docker/conda> --species virus --genbank --sra --submission_wait_time 5
 ```
 
 ### Running Submission only:
@@ -76,7 +73,7 @@ By default the pipeline will submit to GenBank and SRA. If you want to submit to
 ❗ Note: you can only submit raw files to SRA, not to Genbank. 
 
 ```{bash}
-nextflow run main.nf -profile <test,standard>,<singularity,docker> --<virus,bacteria> --annotation false --sra --submission_wait_time 5 
+nextflow run main.nf -profile <test,standard>,<singularity,docker> --species <virus,bacteria> --annotation false --sra --submission_wait_time 5 
 ```
 
 #### Submission Pre-requisites: 
@@ -97,5 +94,5 @@ The submission component of the pipeline is adapted from [SeqSender](https://git
 * GISAID: GISAID support is not yet implemented but it may be added in the future.
 
 (B) Config File Set-up:
-* The template for the submission config file can be found in bin/default_config_files within the repo. This is where you can edit the various parameters you want to include in your submission. Read more at the [SeqSender docs](https://cdcgov.github.io/seqsender/#id_3-config-file-creation).
+* The template for the submission config file can be found in bin/config_files within the repo. This is where you can edit the various parameters you want to include in your submission. Read more at the [SeqSender docs](https://cdcgov.github.io/seqsender/#id_3-config-file-creation).
 * You can find more information on how to setup your own submission config and additional information on fields in the following guide: [Submission Config Guide](https://github.com/CDCgov/tostadas/blob/b904111d78262efb82589bdd72b0482f27770f87/docs/submission_config_guide.md).
