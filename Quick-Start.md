@@ -21,26 +21,26 @@ We describe a few use-cases of the pipeline below. For more information on input
 ### Basic Usage:
 Before we dive into the more complex use-cases of the pipeline, let's look at the most basic way the pipeline can be run:
 ```
-nextflow run main.nf -profile <test(optional)>,<singularity|docker|conda> --<virus|bacteria>
+nextflow run main.nf -profile <test(optional)>,<singularity|docker|conda> --species <virus|bacteria>
 ```
 * `-profile <test(optional)>,<singularity|docker|conda>`
     * Specify the run-time environment (singularity, docker or conda). The conda implementation is less stable so using singularity or docker is recommended if available on your system.
     * You may specify the optional `-profile` argument `test` to force the pipeline to ignore the custom configuration found in your `nextflow.config` file and instead run using a pre-configured test data set and configuration. 
-* `--<virus|bacteria>`:
+* `-- species <virus|bacteria>`:
     * The pathogen type must be specified for the pipeline to run.
 
-❗ Important note on arguments: Arguments with a single “-“, such as `-profile`, are arguments to nextflow.  Arguments with a double “--“, such as `--virus` or `–-bacteria` are arguments to the TOSTADAS pipeline.
+❗ Important note on arguments: Arguments with a single “-“, such as `-profile`, are arguments to nextflow.  Arguments with a double “--“, such as `--species` or `–-submission` are arguments to the TOSTADAS pipeline.
 
 Example:
 ```
-nextflow run main.nf -profile test,singularity --virus
+nextflow run main.nf -profile test,singularity --species virus
 ```
 **Breakdown:**
 
 * `-profile test,singularity`
     * Set compute environment to singularity
     * Run with `test` configuration
-* `--virus`
+* `--species virus`
     * Viral sample
 
 ### Overriding parameters through the command line:
@@ -51,7 +51,7 @@ Any parameter defined in nexflow.config can be overridden at runtime by providin
 
 By default, the pipeline will create and store pipeline outputs in the `test_output` directory. You can modify the location output files are stored by adding the `--output_dir` flag to the command line and providing the new path as a string.
 ```
-nextflow run main.nf -profile test,singularity –-virus --output_dir </path/to/output/dir>
+nextflow run main.nf -profile test,singularity –-species virus --output_dir </path/to/output/dir>
 ```
  
 ### Running Annotation and Submission
@@ -60,27 +60,28 @@ nextflow run main.nf -profile test,singularity –-virus --output_dir </path/to/
 
 Database targets are specified at run time. You can specify more than one target by adding additional arguments to the command line.
 ```
-nextflow run main.nf -profile singularity --virus --annotation --submission --genbank --sra --meta_path </path/to/meta_data/file> –-fastq_path </path/to/fastq/file/directory> --fasta_path </path/to/fasta/file/directory>
+nextflow run main.nf -profile singularity --species virus --annotation --submission --genbank --sra --biosample --meta_path </path/to/meta_data/file> –-submission_config </path/to/submission/config/file/>
 ```
 Breakdown:
 * `-profile singularity`
     * Set compute environment to singularity
-* `--virus`
+* `--species virus`
     * Viral sample
 * `--sra`
     * Prepare an SRA submission
 * `--genbank`
     * Prepare a GenBank submission
+* `--biosample`
+    * Prepare a BioSample submission
 * `--annotation`
     * Run annotation
 * `--submission`
     * Run submission
-* `--fasta_path`
-    * Provide path to directory containing your fasta files 
-* `--fastq_path`
-    * Provide path to directory containing your fastq files 
 * `--meta_path`
     * Provide path to your meta-data file
+    * Paths to fastq files are stored here
+* `--submission_config`
+    * Provide path to submission config file
 
 **2. Annotate bacterial assemblies and submit to GenBank and SRA**
 
@@ -88,11 +89,11 @@ Breakdown:
 
 **(A) Download Bakta database**
 ```
-nextflow run main.nf -profile singularity --bacteria --genbank --sra --download_bakta_db true --bakta_db_type <light|full> --submission –annotation --meta_path /path/to/meta_data/file –fastq_path /path/to/fastq/file/directory --fasta_path /path/to/fasta/file/directory
+nextflow run main.nf -profile singularity --species bacteria --genbank --sra --biosample --download_bakta_db true --bakta_db_type <light|full> --submission –-annotation --meta_path /path/to/meta_data/file –-submission_config </path/to/submission/config/file/>
 ```
 **(B) Provide path to existing Bakta database**
 ```
-nextflow run main.nf -profile singularity –-bacteria ––annotation --submission -–genbank --sra --bakta_db_path <path/to/bakta/db> --meta_path </path/to/meta_data/file> --fastq_path </path/to/fastq/file/directory> --fasta_path </path/to/fasta/file/directory>
+nextflow run main.nf -profile singularity --species bacteria --genbank --sra --biosample --bakta_db_path <path/to/bakta/db> --submission –-annotation --meta_path </path/to/meta_data/file> –-submission_config </path/to/submission/config/file/
 ```
 Breakdown:
 * `--bacteria`
@@ -106,11 +107,25 @@ Breakdown:
 
 **Use Case 2: Running Submission only without Annotation** 
 
-❗ Note: you can only submit raw files to SRA, not to Genbank.
+❗ Note: you can only submit raw files to SRA, not to GenBank.
 
 **1. Submit fastqs to SRA**
 ```
-nextflow run main.nf -profile singularity --virus --annotation false --sra –submission --meta_path </path/to/meta_data/file> --fastq_path </path/to/fastq/file/directory>
+nextflow run main.nf -profile singularity --species virus --annotation false --sra --biosample –-submission --meta_path </path/to/meta_data/file> 
 ```
 * `--annotation false`
     * Disable annotation
+* `--meta_path`
+    * Provide path to your meta-data file
+    * Paths to fastq files are stored here
+
+**2. Submit user-provided annotations and fasta assembly to GenBank**
+```
+nextflow run main.nf -profile singularity --species virus --annotation false --genbank --biosample –-submission --meta_path </path/to/meta_data/file> 
+```
+* `--annotation false`
+    * Disable annotation
+* `--meta_path`
+    * Provide path to your meta-data file
+    * Paths to fasta and gff files are stored here
+
